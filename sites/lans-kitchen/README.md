@@ -18,6 +18,8 @@ case study: `docs/lans-kitchen-case-study.md`, monthly checklist: `docs/lans-kit
 
 Local URL: http://localhost:8884 (WordPress + SQLite, PHP 8.2 from LocalWP, no Docker, no MySQL, no Git in the build).
 
+Static preview (Vercel, the "after" site – design and content only, forms need the WordPress build): https://lans-kitchen.vercel.app/
+
 ## Demo
 
 - Static copy (Vercel, after state): [link after the first deploy] – pages and content only; the reservation, catering,

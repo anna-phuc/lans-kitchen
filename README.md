@@ -4,7 +4,7 @@ Restaurant maintenance and redesign case study – before/after audit, Elementor
 
 Portfolio demo website – not a real business. All people and companies on the site are fictional.
 
-- **Live static preview (Vercel):** _add the link after the first deploy_
+- **Live static preview (Vercel):** https://lans-kitchen.vercel.app/
 - **Full case study, features and screenshots:** [sites/lans-kitchen/README.md](sites/lans-kitchen/README.md)
 
 ## What is in this repository
