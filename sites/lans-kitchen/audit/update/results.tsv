@@ -1,0 +1,10 @@
+date	type	name	from	to	result
+2026-12-04	plugin	classic-editor	1.6.7	1.7.0	updated
+2026-12-04	plugin	elementor	4.4.1	4.4.2	updated (first log line was garbled by Elementor's "data updater queued" message on stdout; version checked again by hand: 4.4.2; script fixed)
+2026-12-04	plugin	ml-slider	3.114.0	3.114.1	updated
+2026-12-04	plugin	regenerate-thumbnails	3.1.5	3.1.6	updated
+2026-12-04	plugin	autodescription	5.2.1	5.2.3	updated
+2026-12-04	plugin	wpforms-lite	2.0.5.2	2.0.5.3	updated
+2026-12-04	plugin	wordpress-seo	28.9	29.0	updated
+2026-12-04	theme	hello-elementor	3.4.9	3.5.2	updated
+2026-12-04	plugin	contact-form-7	6.1.4	6.1.4	held: 6.2.6 requires PHP 8.3 (WP-CLI reports update "unavailable" on PHP 8.2); plugin is deactivated in T10

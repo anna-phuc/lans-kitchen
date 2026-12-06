@@ -1,0 +1,107 @@
+{
+  "state": "after",
+  "site": "http://localhost:8884",
+  "captured_at": "2026-12-04T17:48:14.848Z",
+  "pages": {
+    "home-desktop": {
+      "url": "/",
+      "status": 200,
+      "viewport": 1280,
+      "screenshot": "home-desktop.png",
+      "console_errors": [],
+      "title": "Lan's Kitchen – Vietnamese family kitchen in Westminster, California",
+      "h1": 1,
+      "meta_description": 1,
+      "font_families": [
+        "Lora",
+        "Nunito Sans"
+      ],
+      "images": 9,
+      "images_lazy": 8,
+      "images_without_alt": 0,
+      "largest_image_px": 620,
+      "scroll_width": 1280,
+      "inner_width": 1280,
+      "page_height": 5000,
+      "horizontal_overflow": false,
+      "mobile_menu": null
+    },
+    "home-mobile": {
+      "url": "/",
+      "status": 200,
+      "viewport": 375,
+      "screenshot": "home-mobile.png",
+      "console_errors": [],
+      "title": "Lan's Kitchen – Vietnamese family kitchen in Westminster, California",
+      "h1": 1,
+      "meta_description": 1,
+      "font_families": [
+        "Lora",
+        "Nunito Sans"
+      ],
+      "images": 9,
+      "images_lazy": 8,
+      "images_without_alt": 0,
+      "largest_image_px": 335,
+      "scroll_width": 375,
+      "inner_width": 375,
+      "page_height": 7169,
+      "horizontal_overflow": false,
+      "mobile_menu": {
+        "aria_expanded": "true",
+        "aria_controls": "mpanel",
+        "menu_visible_after_click": true
+      }
+    },
+    "menu-desktop": {
+      "url": "/menu/",
+      "status": 200,
+      "viewport": 1280,
+      "screenshot": "menu-desktop.png",
+      "console_errors": [],
+      "title": "Menu – Lan's Kitchen",
+      "h1": 1,
+      "meta_description": 1,
+      "font_families": [
+        "Lora",
+        "Nunito Sans"
+      ],
+      "images": 3,
+      "images_lazy": 3,
+      "images_without_alt": 0,
+      "largest_image_px": 355,
+      "scroll_width": 1280,
+      "inner_width": 1280,
+      "page_height": 4435,
+      "horizontal_overflow": false,
+      "mobile_menu": null
+    },
+    "menu-mobile": {
+      "url": "/menu/",
+      "status": 200,
+      "viewport": 375,
+      "screenshot": "menu-mobile.png",
+      "console_errors": [],
+      "title": "Menu – Lan's Kitchen",
+      "h1": 1,
+      "meta_description": 1,
+      "font_families": [
+        "Lora",
+        "Nunito Sans"
+      ],
+      "images": 3,
+      "images_lazy": 3,
+      "images_without_alt": 0,
+      "largest_image_px": 266,
+      "scroll_width": 375,
+      "inner_width": 375,
+      "page_height": 6866,
+      "horizontal_overflow": false,
+      "mobile_menu": {
+        "aria_expanded": "true",
+        "aria_controls": "mpanel",
+        "menu_visible_after_click": true
+      }
+    }
+  }
+}

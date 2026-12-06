@@ -1,0 +1,38 @@
+/* Lan's Kitchen – motion (PLAN T20, design.md "Chuyển động"). Dish-card lift and image zoom base rules live in
+   main.css (.card, .zoom); this file adds photo zoom, more lifting cards, scroll reveal (only with html.lk-js, set by
+   motion.js), the Back to top button and the parallax layer. Hero / LCP images never get .lk-reveal.
+   prefers-reduced-motion: reduce switches every effect off. */
+
+/* image hover: zoom inside a clipped frame */
+.photo{overflow:hidden}
+.photo img{transition:transform .5s ease-out}
+.photo:hover img{transform:scale(1.05)}
+
+/* cards lift 4 px on hover and keyboard focus */
+.pkg,.values li,.review{transition:transform .2s ease-out,box-shadow .2s ease-out}
+.pkg:hover,.pkg:focus-within,.values li:hover,.values li:focus-within,.review:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+
+/* scroll reveal: only items below the fold get .lk-pending (motion.js), so nothing is hidden without JS */
+.lk-js .lk-reveal{transition:opacity .6s ease-out,transform .6s ease-out;transition-delay:var(--d,0ms)}
+.lk-js .lk-reveal.lk-pending{opacity:0;transform:translateY(18px)}
+.lk-js .lk-reveal.lk-pending.is-in{opacity:1;transform:none}
+
+/* parallax layer (band newsletter, Menu header): moved by motion.js with translate3d */
+.band>.lk-parallax{will-change:transform}
+
+/* back to top */
+.to-top{position:fixed;right:16px;bottom:88px;width:52px;height:52px;border-radius:50%;border:0;background:var(--text);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(43,29,22,.3);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:30}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover,.to-top:focus-visible{background:var(--primary)}
+.to-top .icon{width:24px;height:24px}
+@media(min-width:1024px){.to-top{bottom:16px}}
+#main:focus{outline:0}
+
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .lk-reveal,.lk-js .lk-reveal,.lk-js .lk-reveal.lk-pending{opacity:1!important;transform:none!important;transition:none!important}
+ .card,.card:hover,.card:focus-within,.pkg,.pkg:hover,.pkg:focus-within,.values li,.values li:hover,.values li:focus-within,.review,.review:hover{transform:none;transition:none}
+ .zoom img,.card:hover .zoom img,.card:focus-within .zoom img,.zoom:hover img,.photo img,.photo:hover img{transform:none;transition:none}
+ .band>.bg,.band>.lk-parallax{transform:none!important;top:0;bottom:0}
+ .to-top{transition:none;transform:none}
+}

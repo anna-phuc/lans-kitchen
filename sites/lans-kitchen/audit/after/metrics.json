@@ -1,0 +1,412 @@
+{
+  "state": "after",
+  "site": "http://localhost:8884",
+  "measured_at": "2026-12-04T17:50:33.005Z",
+  "tool": "Lighthouse 12.8.2",
+  "runs_per_page": 3,
+  "method": "Lighthouse (Node API) in headless Chrome, default throttling (mobile = simulated Moto G Power + slow 4G, desktop = desktop preset). The saved JSON is the run with the median Performance score; every run is listed under \"runs\". Local numbers, not PageSpeed Insights.",
+  "performance": 97,
+  "accessibility": 100,
+  "seo": 100,
+  "best_practices": 100,
+  "lcp": 2.48,
+  "cls": 0,
+  "bytes": 319187,
+  "requests": 21,
+  "plugins": 6,
+  "plugins_detail": {
+    "counted": [
+      "elementor 4.4.2",
+      "lk-core 0.2.0",
+      "limit-login-attempts-reloaded 3.4.11",
+      "two-factor 0.17.0",
+      "updraftplus 1.26.16",
+      "wp-super-cache 3.1.5"
+    ],
+    "defect_simulator": [],
+    "not_counted": "sqlite-database-integration (infrastructure, loaded by the db.php drop-in) and must-use plugins"
+  },
+  "theme": "lk-child",
+  "pages": {
+    "home-mobile": {
+      "url": "/",
+      "form_factor": "mobile",
+      "report": "lh-home-mobile.json",
+      "performance": 97,
+      "accessibility": 100,
+      "seo": 100,
+      "best_practices": 100,
+      "lcp": 2.48,
+      "cls": 0,
+      "fcp": 1.5,
+      "tbt_ms": 0,
+      "speed_index": 1.5,
+      "bytes": 319187,
+      "requests": 21,
+      "by_type": {
+        "total": {
+          "requests": 20,
+          "bytes": 319187
+        },
+        "image": {
+          "requests": 7,
+          "bytes": 127016
+        },
+        "font": {
+          "requests": 4,
+          "bytes": 88571
+        },
+        "stylesheet": {
+          "requests": 3,
+          "bytes": 85732
+        },
+        "document": {
+          "requests": 1,
+          "bytes": 11148
+        },
+        "script": {
+          "requests": 3,
+          "bytes": 5419
+        },
+        "other": {
+          "requests": 2,
+          "bytes": 1301
+        },
+        "media": {
+          "requests": 0,
+          "bytes": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "bytes": 0
+        }
+      },
+      "runs": [
+        {
+          "performance": 97,
+          "accessibility": 100,
+          "seo": 100,
+          "best_practices": 100,
+          "lcp": 2.48,
+          "cls": 0,
+          "fcp": 1.5,
+          "tbt_ms": 0,
+          "speed_index": 1.5,
+          "bytes": 319187,
+          "requests": 21
+        },
+        {
+          "performance": 97,
+          "accessibility": 100,
+          "seo": 100,
+          "best_practices": 100,
+          "lcp": 2.48,
+          "cls": 0,
+          "fcp": 1.5,
+          "tbt_ms": 0,
+          "speed_index": 1.5,
+          "bytes": 319187,
+          "requests": 21
+        },
+        {
+          "performance": 97,
+          "accessibility": 100,
+          "seo": 100,
+          "best_practices": 100,
+          "lcp": 2.48,
+          "cls": 0,
+          "fcp": 1.5,
+          "tbt_ms": 0,
+          "speed_index": 1.5,
+          "bytes": 319187,
+          "requests": 21
+        }
+      ]
+    },
+    "home-desktop": {
+      "url": "/",
+      "form_factor": "desktop",
+      "report": "lh-home-desktop.json",
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100,
+      "best_practices": 100,
+      "lcp": 0.62,
+      "cls": 0,
+      "fcp": 0.36,
+      "tbt_ms": 0,
+      "speed_index": 0.36,
+      "bytes": 621092,
+      "requests": 23,
+      "by_type": {
+        "total": {
+          "requests": 22,
+          "bytes": 621092
+        },
+        "image": {
+          "requests": 9,
+          "bytes": 428921
+        },
+        "font": {
+          "requests": 4,
+          "bytes": 88571
+        },
+        "stylesheet": {
+          "requests": 3,
+          "bytes": 85732
+        },
+        "document": {
+          "requests": 1,
+          "bytes": 11148
+        },
+        "script": {
+          "requests": 3,
+          "bytes": 5419
+        },
+        "other": {
+          "requests": 2,
+          "bytes": 1301
+        },
+        "media": {
+          "requests": 0,
+          "bytes": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "bytes": 0
+        }
+      },
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "seo": 100,
+          "best_practices": 100,
+          "lcp": 0.62,
+          "cls": 0,
+          "fcp": 0.36,
+          "tbt_ms": 0,
+          "speed_index": 0.36,
+          "bytes": 621092,
+          "requests": 23
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "seo": 100,
+          "best_practices": 100,
+          "lcp": 0.62,
+          "cls": 0,
+          "fcp": 0.36,
+          "tbt_ms": 0,
+          "speed_index": 0.36,
+          "bytes": 621092,
+          "requests": 23
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "seo": 100,
+          "best_practices": 100,
+          "lcp": 0.62,
+          "cls": 0,
+          "fcp": 0.36,
+          "tbt_ms": 0,
+          "speed_index": 0.36,
+          "bytes": 621092,
+          "requests": 23
+        }
+      ]
+    },
+    "menu-mobile": {
+      "url": "/menu/",
+      "form_factor": "mobile",
+      "report": "lh-menu-mobile.json",
+      "performance": 94,
+      "accessibility": 100,
+      "seo": 100,
+      "best_practices": 100,
+      "lcp": 2.93,
+      "cls": 0,
+      "fcp": 1.8,
+      "tbt_ms": 0,
+      "speed_index": 1.8,
+      "bytes": 390040,
+      "requests": 19,
+      "by_type": {
+        "total": {
+          "requests": 18,
+          "bytes": 390040
+        },
+        "image": {
+          "requests": 4,
+          "bytes": 193936
+        },
+        "stylesheet": {
+          "requests": 4,
+          "bytes": 90524
+        },
+        "font": {
+          "requests": 4,
+          "bytes": 88571
+        },
+        "document": {
+          "requests": 1,
+          "bytes": 10289
+        },
+        "script": {
+          "requests": 3,
+          "bytes": 5419
+        },
+        "other": {
+          "requests": 2,
+          "bytes": 1301
+        },
+        "media": {
+          "requests": 0,
+          "bytes": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "bytes": 0
+        }
+      },
+      "runs": [
+        {
+          "performance": 94,
+          "accessibility": 100,
+          "seo": 100,
+          "best_practices": 100,
+          "lcp": 2.93,
+          "cls": 0,
+          "fcp": 1.8,
+          "tbt_ms": 0,
+          "speed_index": 1.8,
+          "bytes": 390040,
+          "requests": 19
+        },
+        {
+          "performance": 94,
+          "accessibility": 100,
+          "seo": 100,
+          "best_practices": 100,
+          "lcp": 2.93,
+          "cls": 0,
+          "fcp": 1.8,
+          "tbt_ms": 0,
+          "speed_index": 1.8,
+          "bytes": 390040,
+          "requests": 19
+        },
+        {
+          "performance": 94,
+          "accessibility": 100,
+          "seo": 100,
+          "best_practices": 100,
+          "lcp": 2.93,
+          "cls": 0,
+          "fcp": 1.8,
+          "tbt_ms": 0,
+          "speed_index": 1.8,
+          "bytes": 390040,
+          "requests": 19
+        }
+      ]
+    },
+    "menu-desktop": {
+      "url": "/menu/",
+      "form_factor": "desktop",
+      "report": "lh-menu-desktop.json",
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100,
+      "best_practices": 100,
+      "lcp": 0.58,
+      "cls": 0,
+      "fcp": 0.4,
+      "tbt_ms": 0,
+      "speed_index": 0.4,
+      "bytes": 390040,
+      "requests": 19,
+      "by_type": {
+        "total": {
+          "requests": 18,
+          "bytes": 390040
+        },
+        "image": {
+          "requests": 4,
+          "bytes": 193936
+        },
+        "stylesheet": {
+          "requests": 4,
+          "bytes": 90524
+        },
+        "font": {
+          "requests": 4,
+          "bytes": 88571
+        },
+        "document": {
+          "requests": 1,
+          "bytes": 10289
+        },
+        "script": {
+          "requests": 3,
+          "bytes": 5419
+        },
+        "other": {
+          "requests": 2,
+          "bytes": 1301
+        },
+        "media": {
+          "requests": 0,
+          "bytes": 0
+        },
+        "third-party": {
+          "requests": 0,
+          "bytes": 0
+        }
+      },
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "seo": 100,
+          "best_practices": 100,
+          "lcp": 0.58,
+          "cls": 0,
+          "fcp": 0.36,
+          "tbt_ms": 0,
+          "speed_index": 0.36,
+          "bytes": 390040,
+          "requests": 19
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "seo": 100,
+          "best_practices": 100,
+          "lcp": 0.58,
+          "cls": 0,
+          "fcp": 0.4,
+          "tbt_ms": 0,
+          "speed_index": 0.4,
+          "bytes": 390040,
+          "requests": 19
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "seo": 100,
+          "best_practices": 100,
+          "lcp": 0.58,
+          "cls": 0,
+          "fcp": 0.4,
+          "tbt_ms": 0,
+          "speed_index": 0.4,
+          "bytes": 390040,
+          "requests": 19
+        }
+      ]
+    }
+  }
+}

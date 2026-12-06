@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="48" viewBox="0 0 260 48" role="img" aria-label="Lan's Kitchen">
+  <title>Lan's Kitchen</title>
+  <g transform="translate(2 4)">
+    <path d="M4 22h36a18 18 0 0 1-36 0z" fill="#B22D1B"/>
+    <path d="M2 22h40" stroke="#2B1D16" stroke-width="3" stroke-linecap="round"/>
+    <path d="M15 6c-3 3 3 5 0 9M23 3c-3 3 3 5 0 9M31 6c-3 3 3 5 0 9" fill="none" stroke="#2F5D3A" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <text x="58" y="31" font-family="Lora, Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" fill="#2B1D16">Lan's <tspan fill="#B22D1B">Kitchen</tspan></text>
+</svg>

@@ -1,0 +1,19 @@
+# Optimized WebP images of the AFTER state (PLAN T15). Tab-separated.
+# name	import	alt
+# name   = base name; source = seed/originals/<name>.jpg (the heavy BEFORE original) when it exists, else
+#          design/assets/<name>.jpg (Unsplash, credits in design/assets/CREDITS.md and README.md).
+# import = which built size goes into the Media Library: 1600 (large photos, WordPress adds srcset sub-sizes)
+#          or 800 (dish cards). Both sizes are always built in seed/images/.
+# alt    = English alt text (design.md); "-" = decorative (used only as a CSS background, never as <img>).
+hero-family-table	1600	A table filled with shared Vietnamese dishes, rice and fresh herbs
+catering-spread	1600	Overhead view of a woven table laid with shared Vietnamese dishes
+dining-room	1600	The warm, lantern-lit dining room with wooden tables
+kitchen-seasoning	1600	A cook seasoning a dish in the open kitchen
+goi-du-du-salad	1600	Green papaya salad with herbs and peanuts
+pho-bo	800	A blue bowl of beef noodle soup with herbs
+bun-cha	800	Grilled pork broth, rice vermicelli and a basket of fresh herbs
+banh-xeo	800	Two golden crispy turmeric crepes on fresh lettuce
+bo-luc-lac	800	Seared beef cubes with peppers on lettuce
+cha-gio	800	Crispy imperial rolls on a white plate
+ca-phe-sua-da	800	A tall glass of iced milk coffee
+goi-cuon	800	Fresh spring rolls with dipping sauce on a wooden board

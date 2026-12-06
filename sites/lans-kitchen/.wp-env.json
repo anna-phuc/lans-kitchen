@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/wp-env.json",
+  "core": null,
+  "phpVersion": "8.2",
+  "port": 8884,
+  "testsPort": 8894,
+  "mappings": {
+    "wp-content/mu-plugins": "../../shared/mu-plugins",
+    "wp-content/themes/lk-child": "./wp-content/themes/lk-child"
+  },
+  "config": {
+    "WP_DEBUG": true,
+    "WP_DEBUG_LOG": true,
+    "WP_DEBUG_DISPLAY": false,
+    "SCRIPT_DEBUG": false,
+    "DISALLOW_FILE_EDIT": true,
+    "WP_ENVIRONMENT_TYPE": "local"
+  }
+}

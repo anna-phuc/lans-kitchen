@@ -1,0 +1,192 @@
+{
+  "state": "before",
+  "site": "http://localhost:8884",
+  "crawled_at": "2026-12-04T14:35:03.742Z",
+  "pages_crawled": 8,
+  "internal_links_checked": 8,
+  "dead_links": 2,
+  "dead": [
+    {
+      "url": "/catering-menu-2022/",
+      "status": 404,
+      "link_texts": [
+        "Catering menu (PDF)",
+        "Download our catering menu (PDF)"
+      ],
+      "found_on": [
+        "/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/events/",
+      "status": 404,
+      "link_texts": [
+        "Upcoming events"
+      ],
+      "found_on": [
+        "/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/reservations/"
+      ]
+    }
+  ],
+  "redirects": [],
+  "external_not_checked": [],
+  "links": [
+    {
+      "url": "/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "HOME",
+        "Lan's Kitchen"
+      ],
+      "found_on": [
+        "/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/about/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "About Us"
+      ],
+      "found_on": [
+        "/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/catering-menu-2022/",
+      "status": 404,
+      "final_status": 404,
+      "redirects_to": null,
+      "dead": true,
+      "link_texts": [
+        "Catering menu (PDF)",
+        "Download our catering menu (PDF)"
+      ],
+      "found_on": [
+        "/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/catering/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "Catering Services"
+      ],
+      "found_on": [
+        "/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/contact/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "Contact"
+      ],
+      "found_on": [
+        "/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/events/",
+      "status": 404,
+      "final_status": 404,
+      "redirects_to": null,
+      "dead": true,
+      "link_texts": [
+        "Upcoming events"
+      ],
+      "found_on": [
+        "/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/menu/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "Our Menu"
+      ],
+      "found_on": [
+        "/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/reservations/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "BOOK NOW",
+        "Reservations"
+      ],
+      "found_on": [
+        "/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/reservations/"
+      ]
+    }
+  ]
+}

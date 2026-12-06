@@ -1,0 +1,29 @@
+# "After" plugin set of Lan's Kitchen (PLAN section 4 and T10). Read by seed/cleanup-plugins.sh (and state.sh, T24).
+# Columns: slug  state  task  note
+#   state "active"   = must be active in the after state (installed in the task given; the cleanup script never installs)
+#   state "inactive" = switched OFF in the cleanup (deactivate only; the folder stays on disk, deletion = owner, RELEASE.md)
+# Not listed: sqlite-database-integration (infrastructure drop-in) and lk-legacy (defect simulator: switched off by
+# the state switch to "after", seed-after.sh / state.sh, never counted as a plugin).
+elementor                      active    T03  page builder (free), Global Colors/Fonts
+wordpress-seo                  inactive  T12  SEO is own code in lk-core (owner decision 2026-12-04); second SEO plugin of the before state
+lk-core                        active    T10  own plugin: data, forms, schema, hardening
+updraftplus                    active    T08  backups, local storage only (seed/updraftplus-local.sh); folder installed by the owner
+two-factor                     active    T22  2FA (enabling TOTP for a user = MANUAL); folder installed by the owner
+limit-login-attempts-reloaded  active    T22  login attempt limit, local mode, no cloud app; folder installed by the owner
+wp-super-cache                 active    T23  page cache, PHP/simple mode (no mod_rewrite on php -S); folder installed by the owner
+autodescription                inactive  T10  second SEO plugin, duplicate of Yoast
+ml-slider                      inactive  T10  slider 1 of 2, replaced by a static hero
+smart-slider-3                 inactive  T10  slider 2 of 2
+contact-form-7                 inactive  T10  unused form plugin (6.2+ needs PHP 8.3)
+wpforms-lite                   inactive  T10  unused second form plugin
+akismet                        inactive  T10  anti-spam without API key, comments closed
+hello                          inactive  T10  Hello Dolly
+classic-editor                 inactive  T10  unused with Elementor
+classic-widgets                inactive  T10  unused widgets screen
+duplicate-post                 inactive  T10  admin helper, unused
+regenerate-thumbnails          inactive  T10  admin helper, unused
+tablepress                     inactive  T10  tables, none published
+easy-fancybox                  inactive  T10  lightbox, extra front-end scripts
+wp-fastest-cache               inactive  T10  never switched on; page cache = wp-super-cache
+query-monitor                  inactive  T07  audit tool, off after the audit
+health-check                   inactive  T07  audit tool, off after the audit

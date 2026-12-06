@@ -1,0 +1,12 @@
+# Heavy "camera original" photos for the BEFORE state (PLAN T02). Tab-separated.
+# file	design_asset	download_url	alt_before	credit
+# design_asset = photo in design/assets/ (Unsplash, see design/assets/CREDITS.md) used as the source.
+# download_url = "-" or a direct GET from images.unsplash.com or images.pexels.com; "-" = build from design_asset. alt_before "-" = empty alt (old-site defect).
+catering-flash-before.jpg	catering-flash-before.jpg	-	-	Jamie Trinh, https://unsplash.com/photos/pHQKkShMNyQ
+hero-family-table.jpg	hero-family-table.jpg	-	-	Khuc Le Thanh Danh, https://unsplash.com/photos/nOG5RGMmEKk
+pho-bo.jpg	pho-bo.jpg	-	-	You Le, https://unsplash.com/photos/i5OO8PJQ-HY
+bun-cha.jpg	bun-cha.jpg	-	-	Thomas Hoang, https://unsplash.com/photos/YC8i6bBGiZk
+banh-xeo.jpg	banh-xeo.jpg	-	-	Vincent Yap, https://unsplash.com/photos/fh22kPiZobM
+cha-gio.jpg	cha-gio.jpg	-	-	You Le, https://unsplash.com/photos/5wWAIfnx1rM
+dining-room.jpg	dining-room.jpg	-	-	Jelezniac Bianca, https://unsplash.com/photos/3rAXuDp3pVs
+kitchen-seasoning.jpg	kitchen-seasoning.jpg	-	-	Louis Hansel, https://unsplash.com/photos/zk5vJ8Duw9k

@@ -1,0 +1,66 @@
+/* Lan's Kitchen – form components (lk-core, PLAN T17/T18; design/wireframes reservations, catering, contact).
+   Loaded only on pages that hold a form shortcode. Uses the design tokens of lk-child (CSS custom properties),
+   with fallbacks so the forms stay readable under another theme. The one-row newsletter form is styled by lk-child. */
+
+.form-card{background:var(--surface,#fff);border:1px solid var(--border,#E6D8C0);border-radius:var(--r-md,12px);padding:var(--s3,24px);box-shadow:var(--shadow-card,none);scroll-margin-top:16px}
+@media(min-width:768px){.form-card{padding:var(--s5,40px)}}
+.form-card>h2{font-size:var(--fs-xl,22px);margin-bottom:var(--s2,16px)}
+.form{display:grid;gap:var(--s3,24px)}
+.form-note{margin:0;color:var(--text-muted,#65534A);font-size:var(--fs-sm,16px)}
+.fgroup{border:0;margin:0;padding:0;min-width:0;display:grid;gap:var(--s3,24px)}
+.fgroup>legend{font:700 var(--fs-lg,19px)/1.2 var(--f-head,Georgia,serif);margin-bottom:var(--s2,16px);padding:0;color:var(--text,#2B1D16)}
+.row2,.row3{display:grid;gap:var(--s3,24px);grid-template-columns:1fr}
+@media(min-width:768px){.row2{grid-template-columns:1fr 1fr}.row3{grid-template-columns:1.3fr 1.15fr .75fr}}
+/* form beside a side column (Reservations from 1024 px, card ~446 px inside): Date and Time share a row, Party size
+   goes below, so "Choose a time" is never clipped (QC r1 BUG-010) */
+@media(min-width:1024px){.split .row3{grid-template-columns:1fr 1fr}}
+.field input[type=date]{padding-right:10px}
+.field{min-width:0}
+.field>label,.field>legend,.field-set>legend{display:block;font:700 var(--fs-sm,16px)/1.3 var(--f-body,sans-serif);margin-bottom:8px;padding:0;color:var(--text,#2B1D16)}
+.field-set{border:0;margin:0;padding:0;min-width:0}
+.field .opt{font-weight:400;color:var(--text-muted,#65534A)}
+.field .req{color:var(--primary,#B22D1B)}
+.field input:not([type=checkbox]):not([type=radio]),.field select,.field textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--border-strong,#8C7B6B);border-radius:var(--r-sm,8px);background:#fff;color:var(--text,#2B1D16);font:400 var(--fs-base,17px)/1.4 var(--f-body,sans-serif)}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%232B1D16' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:44px}
+.field textarea{min-height:140px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--focus,#1F5FBF);outline-offset:1px}
+.hint{display:block;font-size:var(--fs-sm,16px);color:var(--text-muted,#65534A);margin-top:6px}
+.field.has-error input:not([type=checkbox]),.field.has-error select,.field.has-error textarea{border-color:var(--error,#A32A2A);border-width:2px}
+.err{display:flex;gap:8px;align-items:flex-start;color:var(--error,#A32A2A);font:700 var(--fs-sm,16px)/1.4 var(--f-body,sans-serif);margin:8px 0 0}
+.err .icon{width:20px;height:20px;flex:none;margin-top:1px}
+.check,.field>label.check{display:flex;gap:12px;align-items:flex-start;font:400 var(--fs-sm,16px)/1.5 var(--f-body,sans-serif);margin:0;cursor:pointer}
+.check input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--primary,#B22D1B)}
+.field.has-error .check input{outline:2px solid var(--error,#A32A2A);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lk-status:empty{display:none}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:var(--s2,16px) var(--s3,24px);border-radius:var(--r-md,12px);border:2px solid;font-size:var(--fs-base,17px);margin-bottom:var(--s3,24px)}
+.alert.ok{border-color:var(--success,#2F6B3F);background:#EAF4EC;color:#1D4A2B}
+.alert.bad{border-color:var(--error,#A32A2A);background:#FBECEC;color:#7A1E1E}
+.alert .icon{margin-top:2px;flex:none}
+.alert p{margin:0}
+details.more>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font:700 var(--fs-sm,16px)/1.3 var(--f-body,sans-serif);color:var(--primary,#B22D1B);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary .icon{transition:transform .2s}
+details.more[open]>summary .icon{transform:rotate(180deg)}
+details.more[open]>summary{margin-bottom:var(--s2,16px)}
+details.more>.form{gap:var(--s3,24px)}
+
+/* package picker (catering) */
+.pick{display:grid;gap:10px;grid-template-columns:1fr}
+.pick label{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px solid var(--border-strong,#8C7B6B);border-radius:var(--r-sm,8px);cursor:pointer;margin:0;font-weight:400;background:#fff}
+.pick input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--primary,#B22D1B);flex:none}
+.pick label:has(input:checked){border:2px solid var(--primary,#B22D1B);padding:13px;background:#FFF6F3}
+.pick label:focus-within{outline:3px solid var(--focus,#1F5FBF);outline-offset:2px}
+.pick strong{display:block;font-size:var(--fs-base,17px);color:var(--text,#2B1D16)}
+.pick span{font-size:var(--fs-sm,16px);color:var(--text-muted,#65534A)}
+
+/* estimate box: one copy beside the form from 1024 px, one inside the form below (only one is displayed) */
+.estimate{background:var(--text,#2B1D16);color:var(--footer-text,#F4EBDD);border-radius:var(--r-md,12px);padding:var(--s3,24px);display:grid;gap:4px}
+.estimate .amt{font:700 var(--fs-3xl,34px)/1.1 var(--f-head,Georgia,serif);color:var(--accent,#F2B33D)}
+.estimate p{margin:0;color:var(--footer-text,#F4EBDD);font-size:var(--fs-sm,16px)}
+.estimate .lab{font:700 var(--fs-sm,16px)/1.3 var(--f-body,sans-serif);text-transform:uppercase;letter-spacing:.08em;color:var(--footer-muted,#C5CDBF)}
+.est-mobile{display:grid}.est-desktop{display:none}
+@media(min-width:1024px){.est-mobile{display:none}.est-desktop{display:grid;margin-top:var(--s4,32px)}.estimate-side{position:sticky;top:104px}}
+.lk-quote{scroll-margin-top:16px}
+.lk-quote .lead{margin-bottom:0}
+.hint a,.check a,.form-note a{text-decoration:underline;text-underline-offset:3px}

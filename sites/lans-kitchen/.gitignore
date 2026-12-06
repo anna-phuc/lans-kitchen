@@ -1,0 +1,9 @@
+.env
+node_modules/
+dist-static/
+*.sql
+design/shots/
+wp-content/uploads/
+seed/originals/*
+!seed/originals/.gitkeep
+vendor/

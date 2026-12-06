@@ -1,0 +1,152 @@
+{
+  "state": "before",
+  "site": "http://localhost:8884",
+  "scanned_at": "2026-12-04T14:35:04.537Z",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "pages": {
+    "home-desktop": {
+      "url": "/",
+      "viewport": 1280,
+      "violations": 3,
+      "critical": 1,
+      "serious": 2,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 25,
+      "details": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 2,
+          "targets": [
+            ".flex-active",
+            "a[aria-label=\"Show slide 2 of 2\"]"
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 9,
+          "targets": [
+            ".lk-legacy-promo",
+            ".elementor-element-05a2c93 > p",
+            ".elementor-element-29995be > .wp-caption > figcaption",
+            ".elementor-element-9837b72 > .wp-caption > figcaption",
+            ".elementor-element-d9ce65d > .wp-caption > figcaption"
+          ]
+        },
+        {
+          "id": "list",
+          "impact": "serious",
+          "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+          "nodes": 1,
+          "targets": [
+            "ol"
+          ]
+        }
+      ]
+    },
+    "home-mobile": {
+      "url": "/",
+      "viewport": 375,
+      "violations": 3,
+      "critical": 1,
+      "serious": 2,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 26,
+      "details": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 2,
+          "targets": [
+            ".flex-active",
+            "a[aria-label=\"Show slide 2 of 2\"]"
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 9,
+          "targets": [
+            ".lk-legacy-promo",
+            ".elementor-element-05a2c93 > p",
+            ".elementor-element-29995be > .wp-caption > figcaption",
+            ".elementor-element-9837b72 > .wp-caption > figcaption",
+            ".elementor-element-d9ce65d > .wp-caption > figcaption"
+          ]
+        },
+        {
+          "id": "list",
+          "impact": "serious",
+          "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+          "nodes": 1,
+          "targets": [
+            "ol"
+          ]
+        }
+      ]
+    },
+    "menu-desktop": {
+      "url": "/menu/",
+      "viewport": 1280,
+      "violations": 1,
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 16,
+      "details": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            ".lk-legacy-promo",
+            ".elementor-button-text",
+            ".lk-legacy-footer > p:nth-child(1)"
+          ]
+        }
+      ]
+    },
+    "menu-mobile": {
+      "url": "/menu/",
+      "viewport": 375,
+      "violations": 1,
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 18,
+      "details": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 3,
+          "targets": [
+            ".lk-legacy-promo",
+            ".elementor-button-text",
+            ".lk-legacy-footer > p:nth-child(1)"
+          ]
+        }
+      ]
+    }
+  },
+  "totals": {
+    "rules_violated_home_mobile": 3,
+    "serious_or_critical_rules_all_pages": 8
+  },
+  "tool": "axe-core 4.14.1"
+}

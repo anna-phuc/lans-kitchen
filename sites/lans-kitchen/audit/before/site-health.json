@@ -1,0 +1,124 @@
+{
+    "state": "before",
+    "wp": "7.1.5",
+    "php": "8.2.29",
+    "results": [
+        {
+            "test": "wordpress_version",
+            "status": "good",
+            "label": "Your version of WordPress (7.1.5) is up to date"
+        },
+        {
+            "test": "plugin_version",
+            "status": "recommended",
+            "label": "You should remove inactive plugins"
+        },
+        {
+            "test": "theme_version",
+            "status": "recommended",
+            "label": "You should remove inactive themes"
+        },
+        {
+            "test": "php_version",
+            "status": "recommended",
+            "label": "Your site is running on an older version of PHP (8.2.29), which should be updated"
+        },
+        {
+            "test": "php_extensions",
+            "status": "recommended",
+            "label": "One or more recommended modules are missing"
+        },
+        {
+            "test": "php_default_timezone",
+            "status": "good",
+            "label": "PHP default timezone is valid"
+        },
+        {
+            "test": "php_sessions",
+            "status": "good",
+            "label": "No PHP sessions detected"
+        },
+        {
+            "test": "sql_server",
+            "status": "good",
+            "label": "SQL server is up to date"
+        },
+        {
+            "test": "ssl_support",
+            "status": "good",
+            "label": "Your site can communicate securely with other services"
+        },
+        {
+            "test": "scheduled_events",
+            "status": "recommended",
+            "label": "A scheduled event is late"
+        },
+        {
+            "test": "http_requests",
+            "status": "good",
+            "label": "HTTP requests seem to be working as expected"
+        },
+        {
+            "test": "rest_availability",
+            "status": "recommended",
+            "label": "The REST API encountered an unexpected result"
+        },
+        {
+            "test": "debug_enabled",
+            "status": "critical",
+            "label": "Your site is set to log errors to a potentially public file"
+        },
+        {
+            "test": "file_uploads",
+            "status": "good",
+            "label": "Files can be uploaded"
+        },
+        {
+            "test": "plugin_theme_auto_updates",
+            "status": "good",
+            "label": "Plugin and theme auto-updates appear to be configured correctly"
+        },
+        {
+            "test": "update_temp_backup_writable",
+            "status": "good",
+            "label": "Plugin and theme temporary backup directory is writable"
+        },
+        {
+            "test": "available_updates_disk_space",
+            "status": "good",
+            "label": "Disk space available to safely perform updates"
+        },
+        {
+            "test": "autoloaded_options",
+            "status": "good",
+            "label": "Autoloaded options are acceptable"
+        },
+        {
+            "test": "insecure_registration",
+            "status": "good",
+            "label": "Open Registration with privileged default role"
+        },
+        {
+            "test": "search_engine_visibility",
+            "status": "good",
+            "label": "Search engine indexing is enabled."
+        },
+        {
+            "test": "opcode_cache",
+            "status": "recommended",
+            "label": "Opcode cache is not enabled"
+        }
+    ],
+    "skipped": [
+        "dotorg_communication",
+        "background_updates",
+        "loopback_requests",
+        "https_status",
+        "authorization_header"
+    ],
+    "summary": {
+        "good": 13,
+        "recommended": 7,
+        "critical": 1
+    }
+}

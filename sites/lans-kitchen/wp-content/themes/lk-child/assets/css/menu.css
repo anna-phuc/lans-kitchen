@@ -1,0 +1,58 @@
+/* Lan's Kitchen – Menu page only (T16, design/wireframes/menu.html): header band, sticky course chips,
+   Lan's picks, two-column dish list from 1024 px with dotted price leaders, dietary tags, allergy note. */
+
+.menu-head{padding:var(--s10) 0 var(--s8)}
+.menu-head .lead{max-width:600px;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:var(--s2) 0 0;font-size:var(--fs-sm);color:#F4EBDD}
+.legend a{color:#fff;font-weight:700;display:inline-flex;align-items:center;min-height:48px}
+.elementor .menu-head h1.elementor-heading-title{margin-bottom:var(--s2)}
+
+/* sticky chips: the nav sits inside .lk-menu, which spans every course, so it stays visible while scrolling */
+.course-nav{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--border)}
+.course-nav ul{list-style:none;padding:10px var(--gutter);display:flex;gap:10px;overflow-x:auto;max-width:var(--wide);margin:0 auto;scrollbar-width:thin}
+.chip{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--text);border-radius:999px;color:var(--text);text-decoration:none;font:700 var(--fs-sm)/1 var(--f-body);white-space:nowrap}
+.chip:hover,.chip[aria-current=true]{background:var(--text);color:#fff}
+/* chips row narrower than the screen (below ~480 px): scroll hint. A soft shade shows on the side that still has
+   chips to scroll to (background-attachment local/scroll trick, no JS); chips are a bit tighter (QC r1 BUG-013) */
+.course-nav ul{scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);background:linear-gradient(90deg,var(--bg) 30%,rgba(251,245,234,0)) left/32px 100% no-repeat local,linear-gradient(270deg,var(--bg) 30%,rgba(251,245,234,0)) right/32px 100% no-repeat local,linear-gradient(90deg,rgba(43,29,22,.22),rgba(43,29,22,0)) left/14px 100% no-repeat scroll,linear-gradient(270deg,rgba(43,29,22,.22),rgba(43,29,22,0)) right/14px 100% no-repeat scroll}
+.course-nav li{scroll-snap-align:start}
+@media(max-width:479px){.course-nav ul{gap:8px}.chip{padding:0 16px}}
+
+/* Lan's picks */
+.menu-picks{padding-bottom:0}
+.menu-picks .section-head{margin-bottom:var(--s3)}
+.menu-picks h2{margin-bottom:0}
+.picks{list-style:none;margin:0;padding:0 0 var(--s1);display:grid;gap:var(--s3);grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory}
+.picks>li{scroll-snap-align:start}
+.picks:focus-visible{outline-offset:4px}
+@media(min-width:768px){.picks{grid-auto-columns:45%}}
+@media(min-width:1024px){.picks{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible}}
+
+/* courses */
+.course{padding:var(--s8) 0 0;scroll-margin-top:80px}
+.course-head{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+.course-head h2{margin:0}
+.course-head::after{content:"";flex:1;height:2px;background:var(--border)}
+.course-note{margin:0 0 var(--s3);color:var(--text-muted);font-weight:600}
+.dishes{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3) var(--s8);grid-template-columns:1fr}
+@media(min-width:1024px){.dishes{grid-template-columns:1fr 1fr}}
+.dish{padding-bottom:var(--s3);border-bottom:1px solid var(--border)}
+.dish-head{display:flex;align-items:baseline;gap:10px}
+.dish-head h3{margin:0;font-size:var(--fs-xl)}
+.leader{flex:1;border-bottom:2px dotted var(--border-strong);transform:translateY(-4px);min-width:16px}
+.dish p{margin:6px 0 10px;color:var(--text-muted);font-size:var(--fs-base)}
+.dish .en{margin-top:2px}
+.fav{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--text);font:700 16px/1.2 var(--f-body);padding:3px 12px 3px 8px;border-radius:999px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.fav .icon{width:16px;height:16px;fill:currentColor;stroke-width:1.5}
+/* "House favorite" pill: after the name from 480 px; on small phones on its own line under the name, so a long
+   name keeps its line and the price leader keeps its length (QC r1 BUG-014). Source order: name, leader, price, pill. */
+.dish-head{flex-wrap:wrap;row-gap:0;column-gap:10px}
+.dish-head h3{order:1}.dish-head .fav{order:2;margin-left:0}.dish-head .leader{order:3}.dish-head .price{order:4}
+@media(max-width:479px){.dish-head::after{content:"";order:5;flex-basis:100%}.dish-head .fav{order:6;margin-top:6px}}
+
+/* allergy note */
+.note{display:flex;gap:12px;background:var(--surface-alt);border-radius:var(--r-md);padding:var(--s3);margin-top:var(--s8)}
+.note .icon{color:var(--primary)}
+.note p{margin:0}
+.elementor .cta-band{margin-top:var(--s10)}
+.elementor .cta-band .elementor-widget-text-editor p{margin:0 auto var(--s3)}

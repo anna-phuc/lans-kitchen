@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Lan's Kitchen</title>
+  <rect width="64" height="64" rx="14" fill="#2F5D3A"/>
+  <path d="M12 34h40a20 20 0 0 1-40 0z" fill="#F2B33D"/>
+  <path d="M10 34h44" stroke="#FBF5EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M24 12c-3.500 3.500 3.500 6 0 11M34 9c-3.500 3.500 3.500 6 0 11M44 12c-3.500 3.500 3.500 6 0 11" fill="none" stroke="#FBF5EA" stroke-width="3" stroke-linecap="round"/>
+</svg>

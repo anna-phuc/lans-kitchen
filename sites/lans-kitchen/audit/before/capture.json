@@ -1,0 +1,127 @@
+{
+  "state": "before",
+  "site": "http://localhost:8884",
+  "captured_at": "2026-12-04T14:34:27.804Z",
+  "pages": {
+    "home-desktop": {
+      "url": "/",
+      "status": 200,
+      "viewport": 1280,
+      "screenshot": "home-desktop.png",
+      "console_errors": [
+        "$(...).slicknav is not a function"
+      ],
+      "title": "Lans Kitchen",
+      "h1": 2,
+      "meta_description": 0,
+      "font_families": [
+        "-apple-system",
+        "Brush Script MT",
+        "Courier New",
+        "Georgia",
+        "Impact",
+        "Trebuchet MS"
+      ],
+      "images": 22,
+      "images_lazy": 0,
+      "images_without_alt": 10,
+      "largest_image_px": 5000,
+      "scroll_width": 1280,
+      "inner_width": 1280,
+      "page_height": 2535,
+      "horizontal_overflow": false,
+      "mobile_menu": null
+    },
+    "home-mobile": {
+      "url": "/",
+      "status": 200,
+      "viewport": 375,
+      "screenshot": "home-mobile.png",
+      "console_errors": [
+        "$(...).slicknav is not a function"
+      ],
+      "title": "Lans Kitchen",
+      "h1": 2,
+      "meta_description": 0,
+      "font_families": [
+        "-apple-system",
+        "Brush Script MT",
+        "Courier New",
+        "Georgia",
+        "Impact",
+        "Trebuchet MS"
+      ],
+      "images": 18,
+      "images_lazy": 0,
+      "images_without_alt": 10,
+      "largest_image_px": 5000,
+      "scroll_width": 1110,
+      "inner_width": 1110,
+      "page_height": 3507,
+      "horizontal_overflow": true,
+      "mobile_menu": {
+        "aria_expanded": null,
+        "aria_controls": null,
+        "menu_visible_after_click": false
+      }
+    },
+    "menu-desktop": {
+      "url": "/menu/",
+      "status": 200,
+      "viewport": 1280,
+      "screenshot": "menu-desktop.png",
+      "console_errors": [
+        "$(...).slicknav is not a function"
+      ],
+      "title": "Lans Kitchen",
+      "h1": 1,
+      "meta_description": 0,
+      "font_families": [
+        "-apple-system",
+        "Courier New",
+        "Impact",
+        "Trebuchet MS"
+      ],
+      "images": 0,
+      "images_lazy": 0,
+      "images_without_alt": 0,
+      "largest_image_px": 0,
+      "scroll_width": 1280,
+      "inner_width": 1280,
+      "page_height": 1545,
+      "horizontal_overflow": false,
+      "mobile_menu": null
+    },
+    "menu-mobile": {
+      "url": "/menu/",
+      "status": 200,
+      "viewport": 375,
+      "screenshot": "menu-mobile.png",
+      "console_errors": [
+        "$(...).slicknav is not a function"
+      ],
+      "title": "Lans Kitchen",
+      "h1": 1,
+      "meta_description": 0,
+      "font_families": [
+        "-apple-system",
+        "Courier New",
+        "Impact",
+        "Trebuchet MS"
+      ],
+      "images": 0,
+      "images_lazy": 0,
+      "images_without_alt": 0,
+      "largest_image_px": 0,
+      "scroll_width": 1110,
+      "inner_width": 1110,
+      "page_height": 2404,
+      "horizontal_overflow": true,
+      "mobile_menu": {
+        "aria_expanded": null,
+        "aria_controls": null,
+        "menu_visible_after_click": false
+      }
+    }
+  }
+}

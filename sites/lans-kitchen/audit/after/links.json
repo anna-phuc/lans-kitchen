@@ -1,0 +1,184 @@
+{
+  "state": "after",
+  "site": "http://localhost:8884",
+  "crawled_at": "2026-12-04T17:47:55.297Z",
+  "pages_crawled": 8,
+  "internal_links_checked": 8,
+  "dead_links": 0,
+  "dead": [],
+  "redirects": [],
+  "external_not_checked": [
+    "https://www.openstreetmap.org/search?query=123%20Demo%20Street%2C%20Westminster%2C%20CA%2092683"
+  ],
+  "links": [
+    {
+      "url": "/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "Home",
+        "Lan's Kitchen"
+      ],
+      "found_on": [
+        "/",
+        "/about-this-project/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/privacy-policy/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/about-this-project/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "About this project"
+      ],
+      "found_on": [
+        "/",
+        "/about-this-project/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/privacy-policy/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/about/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "About"
+      ],
+      "found_on": [
+        "/",
+        "/about-this-project/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/privacy-policy/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/catering/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "Catering",
+        "Request catering",
+        "catering",
+        "request catering"
+      ],
+      "found_on": [
+        "/",
+        "/about-this-project/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/privacy-policy/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/contact/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "Contact"
+      ],
+      "found_on": [
+        "/",
+        "/about-this-project/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/privacy-policy/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/menu/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "Browse the full menu",
+        "Menu",
+        "See the menu",
+        "View full menu"
+      ],
+      "found_on": [
+        "/",
+        "/about-this-project/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/privacy-policy/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/privacy-policy/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "Privacy Policy"
+      ],
+      "found_on": [
+        "/",
+        "/about-this-project/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/privacy-policy/",
+        "/reservations/"
+      ]
+    },
+    {
+      "url": "/reservations/",
+      "status": 200,
+      "final_status": 200,
+      "redirects_to": null,
+      "dead": false,
+      "link_texts": [
+        "Reservations",
+        "Reserve",
+        "Reserve a table"
+      ],
+      "found_on": [
+        "/",
+        "/about-this-project/",
+        "/about/",
+        "/catering/",
+        "/contact/",
+        "/menu/",
+        "/privacy-policy/",
+        "/reservations/"
+      ]
+    }
+  ]
+}

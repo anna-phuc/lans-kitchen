@@ -1,0 +1,241 @@
+{
+  "state": "after",
+  "site": "http://localhost:8884",
+  "scanned_at": "2026-12-04T17:47:19.516Z",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "pages": {
+    "home-desktop": {
+      "url": "/",
+      "viewport": 1280,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 31,
+      "details": []
+    },
+    "home-mobile": {
+      "url": "/",
+      "viewport": 375,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 31,
+      "details": []
+    },
+    "menu-desktop": {
+      "url": "/menu/",
+      "viewport": 1280,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 26,
+      "details": []
+    },
+    "menu-mobile": {
+      "url": "/menu/",
+      "viewport": 375,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 30,
+      "details": []
+    },
+    "catering-desktop": {
+      "url": "/catering/",
+      "viewport": 1280,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 28,
+      "details": []
+    },
+    "catering-mobile": {
+      "url": "/catering/",
+      "viewport": 375,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 28,
+      "details": []
+    },
+    "reservations-desktop": {
+      "url": "/reservations/",
+      "viewport": 1280,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 29,
+      "details": []
+    },
+    "reservations-mobile": {
+      "url": "/reservations/",
+      "viewport": 375,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 32,
+      "details": []
+    },
+    "about-desktop": {
+      "url": "/about/",
+      "viewport": 1280,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 25,
+      "details": []
+    },
+    "about-mobile": {
+      "url": "/about/",
+      "viewport": 375,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 28,
+      "details": []
+    },
+    "contact-desktop": {
+      "url": "/contact/",
+      "viewport": 1280,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 28,
+      "details": []
+    },
+    "contact-mobile": {
+      "url": "/contact/",
+      "viewport": 375,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 31,
+      "details": []
+    },
+    "about-this-project-desktop": {
+      "url": "/about-this-project/",
+      "viewport": 1280,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 25,
+      "details": []
+    },
+    "about-this-project-mobile": {
+      "url": "/about-this-project/",
+      "viewport": 375,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 28,
+      "details": []
+    },
+    "privacy-policy-desktop": {
+      "url": "/privacy-policy/",
+      "viewport": 1280,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 24,
+      "details": []
+    },
+    "privacy-policy-mobile": {
+      "url": "/privacy-policy/",
+      "viewport": 375,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 27,
+      "details": []
+    },
+    "404-desktop": {
+      "url": "/no-such-page/",
+      "viewport": 1280,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 26,
+      "details": []
+    },
+    "404-mobile": {
+      "url": "/no-such-page/",
+      "viewport": 375,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 26,
+      "details": []
+    },
+    "search-desktop": {
+      "url": "/?s=pho",
+      "viewport": 1280,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 23,
+      "details": []
+    },
+    "search-mobile": {
+      "url": "/?s=pho",
+      "viewport": 375,
+      "violations": 0,
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 26,
+      "details": []
+    }
+  },
+  "totals": {
+    "rules_violated_home_mobile": 0,
+    "rules_violated_home_menu": 0,
+    "rules_violated_all_pages": 0,
+    "pages_scanned": 20,
+    "serious_or_critical_rules_all_pages": 0
+  },
+  "tool": "axe-core 4.14.1"
+}

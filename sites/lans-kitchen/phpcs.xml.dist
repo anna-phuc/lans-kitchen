@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<ruleset name="Lan's Kitchen">
+	<description>WordPress Coding Standards for the lk-child theme and the lk-core plugin (PLAN T25).</description>
+
+	<!-- Own code of the "after" state. lk-legacy is NOT scanned: it is the defect simulator of the "before" state
+	     (deliberately bad behaviour: output buffers that strip tags, a form that fails silently, a broken menu), it is
+	     switched off in the "after" state and never ships; making it "clean" would not change what it is for. -->
+	<file>wp-content/themes/lk-child</file>
+	<file>wp-content/plugins/lk-core</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/lk-legacy/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- PHP 8.2 (LocalWP binary), WordPress 6.8+ (plugin header "Requires at least"). -->
+	<config name="testVersion" value="8.2-"/>
+	<config name="minimum_wp_version" value="6.8"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="lk"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Functions, hooks and globals lk_core_* (plugin) and lk_child_* (theme), constants LK_CORE_* / LK_CHILD_*.
+	     "lk" / "lk_" is shorter than the 4 characters WPCS accepts (ShortPrefixPassed), so the prefixes are
+	     "lk_core" and "lk_child" (same rule as the other sites: xdj_core / xdj_child). Option and meta keys keep the
+	     short "lk_" form; PrefixAllGlobals does not check them. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="lk_core"/>
+				<element value="lk_child"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

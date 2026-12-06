@@ -1,0 +1,99 @@
+{
+  "note": "Pages of Lan's Kitchen. 'before' = blocks of the old Elementor layout built by seed/lib/elementor-before.php (deliberately messy, real text). 'meta_description' is used by the AFTER state (T12). Block types: banner, title, h2, text, small, button, image, images, shortcode, menu_text, links.",
+  "author": "lan.nguyen",
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "meta_description": "Lan's Kitchen in Westminster, CA cooks family recipes from central Vietnam: slow-simmered pho, bún chả and bánh xèo. Reserve a table or book catering.",
+      "before": [
+        { "type": "banner", "text": "WELCOME TO LANS KITCHEN !!! BEST PHO IN TOWN !!!" },
+        { "type": "carousel", "items": ["dining-room.jpg", "kitchen-seasoning.jpg", "hero-family-table.jpg", "banh-xeo.jpg", "pho-bo.jpg", "bun-cha.jpg"] },
+        { "type": "shortcode", "slider": "metaslider" },
+        { "type": "shortcode", "slider": "smartslider3" },
+        { "type": "title", "text": "Lans Kitchen Vietnamese Restaurant" },
+        { "type": "small", "text": "Family recipes from central Vietnam, cooked fresh every day" },
+        { "type": "h2", "text": "About us" },
+        { "type": "text", "text": "Lan learned to cook from her mother in Huế. Today we serve the same dishes in Westminster, California. Please come and visit us, we are open Tuesday to Sunday." },
+        { "type": "h2", "text": "Our best dishes" },
+        { "type": "images", "items": [
+          { "image": "pho-bo.jpg", "caption": "Pho bo - $15" },
+          { "image": "bun-cha.jpg", "caption": "Bun cha Ha Noi - $16" },
+          { "image": "banh-xeo.jpg", "caption": "Banh xeo - $17" },
+          { "image": "cha-gio.jpg", "caption": "Cha gio - $9" }
+        ] },
+        { "type": "h2", "text": "Reservations" },
+        { "type": "text", "text": "To book a table please fill the form on our Reservations page." },
+        { "type": "button", "text": "BOOK NOW", "url": "/reservations/" },
+        { "type": "h2", "text": "Hours" },
+        { "type": "small", "text": "Tue-Sun 11-9. Closed Mon. 123 Demo Street Westminster CA 92683 (714) 555-0142" },
+        { "type": "links", "items": [ { "text": "Upcoming events", "url": "/events/" } ] }
+      ]
+    },
+    {
+      "slug": "menu",
+      "title": "Menu",
+      "meta_description": "The full Lan's Kitchen menu with prices in USD: starters, pho and other mains, desserts and Vietnamese drinks, with vegetarian, spicy and allergy notes.",
+      "before": [
+        { "type": "banner", "text": "OUR MENU" },
+        { "type": "small", "text": "Prices may change. Ask your server about today's specials!!" },
+        { "type": "menu_text" },
+        { "type": "small", "text": "Some dishes contain peanuts, fish sauce or shellfish. Please tell us about allergies." },
+        { "type": "button", "text": "BOOK NOW", "url": "/reservations/" }
+      ]
+    },
+    {
+      "slug": "catering",
+      "title": "Catering",
+      "meta_description": "Vietnamese catering from Lan's Kitchen for [lk_limit field=\"guests_min\"] to [lk_limit field=\"guests_max\"] guests: family-style packages from [lk_price_from] per person. Request a quote online.",
+      "before": [
+        { "type": "banner", "text": "CATERING SERVICES" },
+        { "type": "image", "image": "hero-family-table.jpg" },
+        { "type": "h2", "text": "Let us cook for your party" },
+        { "type": "text", "text": "Birthdays, office lunches, family reunions and weddings: we bring the food of central Vietnam to your table. Minimum 10 guests." },
+        { "type": "text", "text": "Classic $24 per person: three mains, rice and fresh spring rolls. Signature $32 per person: adds a starter and a dessert. Banquet $42 per person: seven dishes, served at your event." },
+        { "type": "text", "text": "Call us at (714) 555-0142 to order. We need at least one week notice." },
+        { "type": "links", "items": [ { "text": "Download our catering menu (PDF)", "url": "/catering-menu-2022/" } ] }
+      ]
+    },
+    {
+      "slug": "reservations",
+      "title": "Reservations",
+      "meta_description": "Book a table at Lan's Kitchen. [lk_hours_text]. Groups up to [lk_limit field=\"party_max\"] online; larger parties can ask for our catering menu.",
+      "before": [
+        { "type": "banner", "text": "BOOK A TABLE" },
+        { "type": "image", "image": "dining-room.jpg" },
+        { "type": "text", "text": "Fill the form and we will call you back. Tables are held for 15 minutes. For groups bigger than 12 please call us." },
+        { "type": "shortcode", "code": "[lk_legacy_reservation]" },
+        { "type": "small", "text": "Tue-Sun 11-9. Closed Mon." }
+      ]
+    },
+    {
+      "slug": "about",
+      "title": "About",
+      "meta_description": "The story of Lan's Kitchen: Lan Nguyen learned to cook from her mother in Huế and now serves slow broths, fresh herbs and family-style dishes in California.",
+      "before": [
+        { "type": "banner", "text": "ABOUT US" },
+        { "type": "title", "text": "Our Story" },
+        { "type": "text", "text": "Lan Nguyen grew up in Huế, the old imperial city of central Vietnam. She learned to cook next to her mother at a small charcoal stove: bún bò, bánh xèo and a pho broth that simmered all night." },
+        { "type": "text", "text": "In 2012 Lan and her family opened Lan's Kitchen in Westminster, California. The recipes are the same ones from home. We still make the broth every morning, we buy herbs from local growers, and we cook for every table like we cook for our own family." },
+        { "type": "image", "image": "kitchen-seasoning.jpg" },
+        { "type": "h2", "text": "Fresh herbs. Slow broth. Family table." },
+        { "type": "text", "text": "Thank you for eating with us!" }
+      ]
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "meta_description": "Contact Lan's Kitchen at [lk_address]. Call [lk_phone], email [lk_email] or send us a message online.",
+      "before": [
+        { "type": "banner", "text": "CONTACT US" },
+        { "type": "text", "text": "Lans Kitchen, 123 Demo Street, Westminster, CA 92683" },
+        { "type": "text", "text": "Phone: (714) 555-0142. Email: hello@example.com" },
+        { "type": "small", "text": "Open Tuesday to Sunday 11:00 AM - 9:00 PM. Closed Monday." },
+        { "type": "image", "image": "dining-room.jpg" }
+      ]
+    }
+  ]
+}

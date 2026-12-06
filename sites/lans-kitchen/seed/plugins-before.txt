@@ -1,0 +1,23 @@
+# "Before" plugin stack of the old Lan's Kitchen site (wordpress.org only, local use only).
+# Columns: type  slug  version  state  role
+#   version "bundled" = shipped with WordPress core (already on disk); "latest" = newest stable on wordpress.org.
+# Old versions were chosen one or two releases behind the newest one, only when the newer releases list no
+# security fix (checked in the wordpress.org changelog on 2026-12-04, details in handoff/BUILD-LOG.md T03).
+# When the newest release itself is a security fix, the newest release is used instead of an old one.
+theme  hello-elementor                3.4.9      active    parent theme (latest 3.5.2)
+plugin elementor                      4.4.1      active    page builder (latest 4.4.2)
+plugin ml-slider                      3.114.0    active    slider 1 of 2 (latest 3.114.1)
+plugin smart-slider-3                 latest     active    slider 2 of 2 (3.5.1.42 is a security fix)
+plugin wordpress-seo                  28.9       active    SEO 1 of 2, Yoast (latest 29.0)
+plugin autodescription                5.2.1      active    SEO 2 of 2, The SEO Framework (latest 5.2.3)
+plugin contact-form-7                 6.1.4      active    form plugin, unused (6.2+ requires PHP 8.3)
+plugin wpforms-lite                   2.0.5.2    active    second form plugin, unused (latest 2.0.5.3)
+plugin akismet                        bundled    active    anti-spam, no API key, unused
+plugin hello                          bundled    active    Hello Dolly, unused
+plugin classic-editor                 1.6.7      active    editor switch, unused with Elementor (latest 1.7.0)
+plugin classic-widgets                latest     active    old widgets screen, unused
+plugin duplicate-post                 latest     active    admin helper, unused
+plugin regenerate-thumbnails          3.1.5      active    admin helper, unused (latest 3.1.6)
+plugin tablepress                     latest     active    tables, unused (3.5 contains security improvements)
+plugin easy-fancybox                  latest     active    lightbox, loads extra front-end scripts
+plugin wp-fastest-cache               latest     inactive  cache installed but never switched on (1.5.5 is a security fix)
