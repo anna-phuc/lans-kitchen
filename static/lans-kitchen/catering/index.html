@@ -32,6 +32,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=elementor-frontend-inline-css */
 </style>
 <link rel='stylesheet' id='lk-core-forms-css' href='/wp-content/plugins/lk-core/assets/forms.css' media='all' />
+<link rel='stylesheet' id='lk-core-form-controls-css' href='/wp-content/plugins/lk-core/assets/form-controls.css' media='all' />
 <link rel='stylesheet' id='lk-child-css' href='/wp-content/themes/lk-child/assets/css/main.css' media='all' />
 <link rel='stylesheet' id='lk-child-motion-css' href='/wp-content/themes/lk-child/assets/css/motion.css' media='all' />
 <link rel="canonical" href="https://lans-kitchen.vercel.app/catering/" />
@@ -146,7 +147,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			<div id="lk-cat-status" class="lk-status" role="status" aria-live="polite"></div>			<form class="form" id="lk-catering-form" action="/wp-admin/admin-post.php" method="post" novalidate data-estimate
 				data-tpl="%1$s guests x $%2$s per person (%3$s). Our team confirms the final price."
 				data-invalid="Choose a package and 10 to 300 guests.">
-				<input type="hidden" name="action" value="lk_core_catering"><input type="hidden" name="_lk_nonce" value="26ace387f6"><input type="hidden" name="lk_return" value="/catering/"><input type="hidden" name="lk_ts" value=""><div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="lk-cat-website">Leave this field empty</label><input type="text" id="lk-cat-website" name="lk_website" value="" tabindex="-1" autocomplete="off"></div>				<p class="form-note">Fields marked * are required.</p>
+				<input type="hidden" name="action" value="lk_core_catering"><input type="hidden" name="_lk_nonce" value="55cf12b470"><input type="hidden" name="lk_return" value="/catering/"><input type="hidden" name="lk_ts" value=""><div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="lk-cat-website">Leave this field empty</label><input type="text" id="lk-cat-website" name="lk_website" value="" tabindex="-1" autocomplete="off"></div>				<p class="form-note">Fields marked * are required.</p>
 				<fieldset class="fgroup">
 					<legend>Your event</legend>
 					<div class="field"><label for="lk-cat-guests">Number of guests <span class="req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="number" id="lk-cat-guests" name="guests" value="40" min="10" max="300" step="1" inputmode="numeric" required aria-describedby="lk-cat-guests-hint"><span class="hint" id="lk-cat-guests-hint">Between 10 and 300 guests.</span></div>					<fieldset class="field field-set">
@@ -160,7 +161,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 								$42 / person								</span></label>
 													</div>
 											</fieldset>
-					<div class="field"><label for="lk-cat-event-date">Event date <span class="req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="date" id="lk-cat-event-date" name="event_date" value="" min="2026-12-05" max="2028-12-05" required></div>				</fieldset>
+					<div class="field"><label for="lk-cat-event-date">Event date <span class="req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="date" id="lk-cat-event-date" name="event_date" value="" min="2026-12-06" max="2028-12-06" required></div>				</fieldset>
 				<div class="estimate est-mobile" role="status" aria-live="polite"><span class="lab">Estimated from</span><span class="amt" data-est-amt>$1,280</span><p data-est-txt>40 guests x $32 per person (Signature). Our team confirms the final price.</p></div>				<fieldset class="fgroup">
 					<legend>Your details</legend>
 					<div class="row2">
@@ -197,7 +198,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			<div class="foot-nl"><h2>Newsletter</h2>
 <p>Seasonal specials and event dates, once a month.</p>
 	<form class="nl-wrap nl-footer" id="newsletter" action="/wp-admin/admin-post.php" method="post" novalidate>
-		<input type="hidden" name="action" value="lk_core_subscribe"><input type="hidden" name="_lk_nonce" value="f091e14ec3"><input type="hidden" name="lk_return" value="/catering/"><input type="hidden" name="lk_ts" value=""><div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="lk-nl-website">Leave this field empty</label><input type="text" id="lk-nl-website" name="lk_website" value="" tabindex="-1" autocomplete="off"></div>		<label class="nl-label" for="lk-nl-email">Email address</label>
+		<input type="hidden" name="action" value="lk_core_subscribe"><input type="hidden" name="_lk_nonce" value="e854c40df7"><input type="hidden" name="lk_return" value="/catering/"><input type="hidden" name="lk_ts" value=""><div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="lk-nl-website">Leave this field empty</label><input type="text" id="lk-nl-website" name="lk_website" value="" tabindex="-1" autocomplete="off"></div>		<label class="nl-label" for="lk-nl-email">Email address</label>
 		<div class="nl-row">
 			<input id="lk-nl-email" type="email" name="email" value="" autocomplete="email" maxlength="100" placeholder="you@example.com" required aria-describedby="lk-nl-note">
 			<button class="btn" type="submit">Subscribe</button>
@@ -251,5 +252,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <script data-wp-strategy="defer" defer id="lk-child-nav-js" src="/wp-content/themes/lk-child/assets/js/nav.js"></script>
 <script data-wp-strategy="defer" defer id="lk-core-forms-js" src="/wp-content/plugins/lk-core/assets/forms.js"></script>
 <script data-wp-strategy="defer" defer id="lk-core-front-js" src="/wp-content/plugins/lk-core/assets/front.js"></script>
+<script id="lk-core-form-controls-js-before">
+window.lkFormControls = {"dateOrder":"mdy","dateSeparator":"\/","weekStart":0,"popupHost":"main","i18n":{"placeholder":"MM\/DD\/YYYY","format":"Type the date as MM\/DD\/YYYY, or use the calendar button.","choose":"Choose date","change":"Change date, %s","dialog":"Choose date","prevMonth":"Previous month","nextMonth":"Next month","today":"Today","clear":"Clear"}};
+//# sourceURL=lk-core-form-controls-js-before
+</script>
+<script data-wp-strategy="defer" defer id="lk-core-form-controls-js" src="/wp-content/plugins/lk-core/assets/form-controls.js"></script>
 </body>
 </html>

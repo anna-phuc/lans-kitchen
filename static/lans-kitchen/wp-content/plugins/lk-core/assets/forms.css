@@ -15,6 +15,12 @@
    goes below, so "Choose a time" is never clipped (QC r1 BUG-010) */
 @media(min-width:1024px){.split .row3{grid-template-columns:1fr 1fr}}
 .field input[type=date]{padding-right:10px}
+/* Native pickers (phones/tablets keep them; desktop gets form-controls.js): always light, highlights in the brand
+   colour – never the dark system popup (Chrome macOS / dark OS). */
+.form{color-scheme:only light;accent-color:var(--primary-dark,#8E2314)}
+.field input[type=date]{text-align:left}
+.field input[type=date]::-webkit-date-and-time-value{text-align:left}
+.field input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
 .field{min-width:0}
 .field>label,.field>legend,.field-set>legend{display:block;font:700 var(--fs-sm,16px)/1.3 var(--f-body,sans-serif);margin-bottom:8px;padding:0;color:var(--text,#2B1D16)}
 .field-set{border:0;margin:0;padding:0;min-width:0}

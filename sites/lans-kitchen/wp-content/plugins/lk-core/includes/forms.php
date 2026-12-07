@@ -535,6 +535,11 @@ function lk_core_form_field( $args ) {
 		'a' => array( 'href' => true ),
 	);
 
+	// Themed select / date picker on desktop (progressive enhancement, see lk_core_register_form_controls()).
+	if ( in_array( $args['type'], array( 'select', 'date' ), true ) ) {
+		lk_core_form_controls_enqueue();
+	}
+
 	$described = array();
 	if ( $args['error'] ) {
 		$described[] = $id . '-err';
@@ -1005,8 +1010,126 @@ function lk_core_form_assets() {
 	if ( lk_core_page_has_form() ) {
 		wp_enqueue_style( 'lk-core-forms' );
 	}
+
+	lk_core_register_form_controls();
 }
 add_action( 'wp_enqueue_scripts', 'lk_core_form_assets', 30 );
+
+/*
+ * ------------------------------------------------------------------------------------------------------------
+ * Themed select + date picker (assets/form-controls.js + assets/form-controls.css, port of the An Khang Dental
+ * reference, docs/form-controls-ux.md in the project root). Desktop with a fine pointer only; phones and tablets keep
+ * the native pickers (kept light by forms.css). Without JavaScript the native fields work as before and the server
+ * validates everything.
+ * ------------------------------------------------------------------------------------------------------------
+ */
+
+/**
+ * Register the form-controls stylesheet and script. The stylesheet goes into <head> on pages known to hold a form
+ * shortcode (every LK form with a select or a date field: reservation, catering, contact); the script and,
+ * anywhere else, the stylesheet are enqueued by lk_core_form_field() when such a field is printed.
+ *
+ * @return void
+ */
+function lk_core_register_form_controls() {
+	$css = LK_CORE_DIR . 'assets/form-controls.css';
+	$js  = LK_CORE_DIR . 'assets/form-controls.js';
+
+	wp_register_style(
+		'lk-core-form-controls',
+		LK_CORE_URL . 'assets/form-controls.css',
+		array( 'lk-core-forms' ),
+		LK_CORE_VERSION . '.' . ( is_readable( $css ) ? (string) filemtime( $css ) : '0' )
+	);
+
+	wp_register_script(
+		'lk-core-form-controls',
+		LK_CORE_URL . 'assets/form-controls.js',
+		array(),
+		LK_CORE_VERSION . '.' . ( is_readable( $js ) ? (string) filemtime( $js ) : '0' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+	wp_add_inline_script( 'lk-core-form-controls', 'window.lkFormControls = ' . wp_json_encode( lk_core_form_controls_config() ) . ';', 'before' );
+
+	/**
+	 * Whether to load the form-controls stylesheet in <head> on this page.
+	 *
+	 * @param bool $load Default: the page holds the reservation, catering or contact form.
+	 */
+	if ( apply_filters( 'lk_core_enqueue_form_controls', lk_core_page_has_form() ) ) {
+		wp_enqueue_style( 'lk-core-form-controls' );
+	}
+}
+
+/**
+ * Settings and strings for form-controls.js (window.lkFormControls).
+ *
+ * @return array
+ */
+function lk_core_form_controls_config() {
+	$config = array(
+		// Typed / shown date: month, day, year with "/" (en_US); the submitted value is always YYYY-MM-DD.
+		'dateOrder'     => 'mdy',
+		'dateSeparator' => '/',
+		'weekStart'     => (int) get_option( 'start_of_week', 0 ),
+		// Popups stay inside <main> (axe "region"); <main> does not clip (no overflow:hidden / transform).
+		'popupHost'     => 'main',
+		'i18n'          => array(
+			'placeholder' => _x( 'MM/DD/YYYY', 'date field placeholder, same order as the typed date', 'lk' ),
+			'format'      => __( 'Type the date as MM/DD/YYYY, or use the calendar button.', 'lk' ),
+			'choose'      => __( 'Choose date', 'lk' ),
+			/* translators: %s: selected date such as "Tuesday, December 15, 2026". */
+			'change'      => __( 'Change date, %s', 'lk' ),
+			'dialog'      => __( 'Choose date', 'lk' ),
+			'prevMonth'   => __( 'Previous month', 'lk' ),
+			'nextMonth'   => __( 'Next month', 'lk' ),
+			'today'       => __( 'Today', 'lk' ),
+			'clear'       => __( 'Clear', 'lk' ),
+		),
+	);
+
+	/**
+	 * Filter the form-controls settings (date order mdy|dmy|ymd, separator, week start, strings).
+	 *
+	 * @param array $config Settings.
+	 */
+	return (array) apply_filters( 'lk_core_form_controls_config', $config );
+}
+
+/**
+ * Enqueue the form controls (called for every select / date field printed by lk_core_form_field()).
+ *
+ * @return void
+ */
+function lk_core_form_controls_enqueue() {
+	if ( wp_style_is( 'lk-core-form-controls', 'registered' ) && ! wp_style_is( 'lk-core-form-controls', 'enqueued' ) ) {
+		wp_enqueue_style( 'lk-core-form-controls' );
+	}
+	if ( wp_script_is( 'lk-core-form-controls', 'registered' ) && ! wp_script_is( 'lk-core-form-controls', 'enqueued' ) ) {
+		wp_enqueue_script( 'lk-core-form-controls' );
+	}
+}
+
+/**
+ * Weekday numbers as used by JavaScript (Date.getDay(): 0 = Sunday … 6 = Saturday), keyed by the English day
+ * names of lk_core_week_days() / lk_core_opening_hours().
+ *
+ * @return array<string,int>
+ */
+function lk_core_weekday_numbers() {
+	return array(
+		'Sunday'    => 0,
+		'Monday'    => 1,
+		'Tuesday'   => 2,
+		'Wednesday' => 3,
+		'Thursday'  => 4,
+		'Friday'    => 5,
+		'Saturday'  => 6,
+	);
+}
 
 /**
  * Enqueue assets/front.js (time-trap stamp of every form, "Load interactive map" button of [lk_map]). Called while

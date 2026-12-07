@@ -87,6 +87,17 @@ function lk_core_catering_guest_limits() {
 }
 
 /**
+ * Last date an event can be booked (Y-m-d, site timezone): two years ahead. Catering has no closed weekdays (events
+ * happen at the client's venue), only past dates and this limit are refused. Used by the server check and printed as
+ * the `max` of the Event date field (date picker), so both always agree.
+ *
+ * @return string
+ */
+function lk_core_catering_max_date() {
+	return wp_date( 'Y-m-d', strtotime( '+2 years' ) );
+}
+
+/**
  * Key of the package preselected in the form: the "Most popular" one, else the first.
  *
  * @param array $packages Packages keyed by slug.
@@ -279,7 +290,7 @@ function lk_core_catering_shortcode() {
 							'error'    => lk_core_form_error( $state, 'event_date' ),
 							'attrs'    => array(
 								'min' => lk_core_today(),
-								'max' => wp_date( 'Y-m-d', strtotime( '+2 years' ) ),
+								'max' => lk_core_catering_max_date(),
 							),
 						)
 					);
@@ -414,7 +425,7 @@ function lk_core_catering_handle() {
 		$errors['event_date'] = __( 'Please enter the date as YYYY-MM-DD.', 'lk' );
 	} elseif ( $values['event_date'] < lk_core_today() ) {
 		$errors['event_date'] = __( 'That date is in the past. Please choose today or a later date.', 'lk' );
-	} elseif ( $values['event_date'] > wp_date( 'Y-m-d', strtotime( '+2 years' ) ) ) {
+	} elseif ( $values['event_date'] > lk_core_catering_max_date() ) {
 		$errors['event_date'] = __( 'We plan events up to two years ahead. Please choose an earlier date.', 'lk' );
 	}
 	$error = lk_core_name_error( $values['name'] );

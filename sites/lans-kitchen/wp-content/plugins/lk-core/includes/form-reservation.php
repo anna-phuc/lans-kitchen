@@ -85,6 +85,44 @@ function lk_core_reservation_days_ahead() {
 }
 
 /**
+ * Last bookable date (Y-m-d, site timezone): today + lk_core_reservation_days_ahead(). Used by the server check
+ * and printed as the `max` of the date field (date picker), so both always agree.
+ *
+ * @return string
+ */
+function lk_core_reservation_max_date() {
+	return wp_date( 'Y-m-d', time() + lk_core_reservation_days_ahead() * DAY_IN_SECONDS );
+}
+
+/**
+ * Whether the restaurant is closed on a weekday (same rule for the server check and the date picker).
+ *
+ * @param string $weekday English day name, e.g. "Monday" (DateTimeInterface::format( 'l' )).
+ * @return bool
+ */
+function lk_core_reservation_is_closed_on( $weekday ) {
+	return in_array( $weekday, (array) lk_core_opening_hours()['closed_days'], true );
+}
+
+/**
+ * Closed weekdays for the date picker (data-lk-fc-closed-days on the date field) as JavaScript day numbers
+ * (0 = Sunday … 6 = Saturday), comma-separated. Same source as lk_core_reservation_when_errors():
+ * lk_core_reservation_is_closed_on() over the closed days of the opening hours (Settings → Lan's Kitchen).
+ *
+ * @return string Such as "1", or '' when the restaurant opens every day.
+ */
+function lk_core_reservation_closed_weekdays() {
+	$closed = array();
+	foreach ( lk_core_weekday_numbers() as $day => $number ) {
+		if ( lk_core_reservation_is_closed_on( $day ) ) {
+			$closed[] = $number;
+		}
+	}
+
+	return implode( ',', $closed );
+}
+
+/**
  * URL of the catering quote form.
  *
  * @return string
@@ -103,8 +141,9 @@ function lk_core_reservation_shortcode() {
 	$state  = lk_core_form_state( 'reservation' );
 	$party  = lk_core_reservation_party_limits();
 	$today  = lk_core_today();
-	$max    = wp_date( 'Y-m-d', time() + lk_core_reservation_days_ahead() * DAY_IN_SECONDS );
+	$max    = lk_core_reservation_max_date();
 	$closed = implode( ', ', (array) lk_core_opening_hours()['closed_days'] );
+	$c_days = lk_core_reservation_closed_weekdays();
 
 	$success = $state['ref']
 		/* translators: %s: reference such as LK-2026123. */
@@ -116,6 +155,15 @@ function lk_core_reservation_shortcode() {
 		$party_options[ (string) $i ] = (string) $i;
 	}
 	$more_open = '' !== lk_core_form_error( $state, 'occasion' ) || '' !== lk_core_form_error( $state, 'notes' ) || '' !== lk_core_form_value( $state, 'occasion' );
+
+	// Date picker limits (form-controls.js) from the same helpers as the server check; the server checks again.
+	$date_attrs = array(
+		'min' => $today,
+		'max' => $max,
+	);
+	if ( '' !== $c_days ) {
+		$date_attrs['data-lk-fc-closed-days'] = $c_days;
+	}
 
 	ob_start();
 	?>
@@ -140,10 +188,7 @@ function lk_core_reservation_shortcode() {
 							'error'    => lk_core_form_error( $state, 'date' ),
 							/* translators: %s: closed day(s), e.g. Monday. */
 							'hint'     => esc_html( sprintf( __( 'We are closed on %ss.', 'lk' ), $closed ) ),
-							'attrs'    => array(
-								'min' => $today,
-								'max' => $max,
-							),
+							'attrs'    => $date_attrs,
 						)
 					);
 					lk_core_form_field(
@@ -156,6 +201,9 @@ function lk_core_reservation_shortcode() {
 							'value'    => lk_core_form_value( $state, 'time' ),
 							'error'    => lk_core_form_error( $state, 'time' ),
 							'options'  => array( '' => __( 'Choose a time', 'lk' ) ) + lk_core_reservation_slots(),
+							// front.js disables the slots that have passed when the date is today in this timezone
+							// (the page may come from the cache, so the clock is read in the browser).
+							'attrs'    => array( 'data-lk-slot-tz' => wp_timezone_string() ),
 						)
 					);
 					lk_core_form_field(
@@ -299,10 +347,10 @@ function lk_core_reservation_when_errors( $date, $time ) {
 		$errors['date'] = __( 'Please enter the date as YYYY-MM-DD.', 'lk' );
 	} elseif ( $date < $today ) {
 		$errors['date'] = __( 'That date is in the past. Please choose today or a later date.', 'lk' );
-	} elseif ( in_array( $parsed->format( 'l' ), (array) $hours['closed_days'], true ) ) {
+	} elseif ( lk_core_reservation_is_closed_on( $parsed->format( 'l' ) ) ) {
 		/* translators: %s: closed day, e.g. Monday. */
 		$errors['date'] = sprintf( __( 'We are closed on %ss. Please choose another day.', 'lk' ), $parsed->format( 'l' ) );
-	} elseif ( $date > wp_date( 'Y-m-d', time() + lk_core_reservation_days_ahead() * DAY_IN_SECONDS ) ) {
+	} elseif ( $date > lk_core_reservation_max_date() ) {
 		/* translators: %d: number of days. */
 		$errors['date'] = sprintf( __( 'Online bookings open %d days ahead. Please choose an earlier date or call us.', 'lk' ), lk_core_reservation_days_ahead() );
 	}

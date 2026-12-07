@@ -305,4 +305,61 @@ Không có `WP_ADMIN_USER` / `WP_ADMIN_PASSWORD` trong môi trường nên Build
 - Bản tĩnh `static/lans-kitchen/` cần xuất lại.
 - Chờ người dùng duyệt xóa: 17 bản ghi thử `lk_inquiry`; menu cũ "Footer menu (old site)" (term 4) và "Main menu (old site)" (term 3); bản nháp `sample-page` #2, `hello-world` #1; 2 log lưu trữ ở trên.
 
+## Form controls (2026-12-07)
+
+Port select + date picker theo theme từ bản mẫu An Khang Dental (`docs/form-controls-ux.md`) sang LK. Lý do: Chrome macOS hiện popup `<select>` nền đen chữ trắng đè lên ô và lịch `type=date` nền đen.
+
+### Kiểm kê front end (không đụng wp-admin)
+
+| Trang | Field | Loại | Ghi chú |
+| --- | --- | --- | --- |
+| /reservations/ | `#lk-res-date` (date) | date | min = hôm nay, max = hôm nay + `lk_core_reservation_days_ahead()` (90), khóa thứ Hai |
+| /reservations/ | `#lk-res-time` (time) | select, bắt buộc, placeholder "Choose a time" | 11:00 AM–8:30 PM, 30 phút |
+| /reservations/ | `#lk-res-party` (party) | select, bắt buộc | 1–12 |
+| /reservations/ | `#lk-res-occasion` (occasion) | select, không bắt buộc | trong `<details>` "Add an occasion or note" |
+| /catering/ | `#lk-cat-event-date` (event_date) | date | min = hôm nay, max = +2 năm, không khóa thứ (tiệc ở địa điểm của khách) |
+| /contact/ | `#lk-con-topic` (topic) | select, không bắt buộc | |
+
+Newsletter (footer, mọi trang) không có select/date. `inquiry.php` `#lk-type-filter` là bộ lọc trong wp-admin → bỏ qua. `lk-legacy` (đang tắt) không có select/date.
+
+### File tạo / sửa (tất cả trong `sites/lans-kitchen/wp-content/plugins/lk-core/`)
+
+- **Tạo** `assets/form-controls.js` – chép bản mẫu, chỉ đổi `var NS = 'lk';` (+ chú thích). Class `lk-fc-*`, data `data-lk-fc*`, `window.lkFormControls`.
+- **Tạo** `assets/form-controls.css` – token `--lk-fc-*` map sang biến lk-child: accent `--primary` #B22D1B (chữ trắng 6.39:1), accent-strong `--primary-dark` #8E2314, hover `--surface-alt` #F3E7D3, bg `--surface`, text/muted/border/border-strong, focus #1F5FBF, radius `--r-sm` 8 / `--r-md` 12, shadow `--shadow-hover`, font Nunito Sans, tiêu đề tháng Lora; z 9990 (header sticky 100). Field LK không có class → combobox được vẽ như `.field select` (52 px, viền 1.5 px #8C7B6B, bo 8, chevron 24 px như cũ), lỗi `.field.has-error`/`aria-invalid` viền 2 px #A32A2A; ô ngày text dùng luôn style `.field input` của forms.css. Selector tăng độ ưu tiên để thắng `:focus-visible{border-radius:4px}` của lk-child và `.field input:not():not()` (0,3,1). Option bị khóa: gạch ngang + mờ.
+- **Sửa** `assets/forms.css` – `.form{color-scheme:only light;accent-color:var(--primary-dark)}` + căn trái/cursor cho `input[type=date]` native (điện thoại/tablet).
+- **Sửa** `includes/forms.php` – `lk_core_register_form_controls()` (style phụ thuộc `lk-core-forms`; script footer + `defer`; `wp_add_inline_script(…'before')` in `window.lkFormControls`; filter `lk_core_enqueue_form_controls`), `lk_core_form_controls_config()` (mdy, "/", `start_of_week`, chuỗi `__()` text domain `lk`; filter `lk_core_form_controls_config`), `lk_core_form_controls_enqueue()` gọi trong `lk_core_form_field()` khi in field `select`/`date`, `lk_core_weekday_numbers()`. CSS vào `<head>` ở trang có shortcode form (`lk_core_page_has_form()`); JS chỉ ở trang in select/date (Reservations, Catering, Contact – Home/Menu không nạp).
+- **Sửa** `includes/form-reservation.php` – thêm `lk_core_reservation_max_date()`, `lk_core_reservation_is_closed_on()`, `lk_core_reservation_closed_weekdays()`; **cả** render (`max`, `data-lk-fc-closed-days="1"`) **và** validate server (`lk_core_reservation_when_errors()`) dùng chung các hàm này → không hard-code 2 nơi (nguồn: `lk_core_opening_hours()['closed_days']` từ Settings, `days_ahead`). Select giờ in `data-lk-slot-tz` (= `wp_timezone_string()`).
+- **Sửa** `includes/form-catering.php` – thêm `lk_core_catering_max_date()` (+2 năm), dùng cho `max` của field và cho validate server; không khóa thứ (đúng quy tắc server).
+- **Sửa** `assets/front.js` – mục 3: khi ngày chọn = hôm nay theo múi giờ nhà hàng (Intl, đọc ở trình duyệt vì trang có thể từ WP Super Cache), khóa giờ ≤ giờ hiện tại (cùng quy tắc server `$time <= wp_date('H:i')`); kiểm lại khi field giờ nhận focus/pointerdown; nếu giờ đang chọn bị khóa → về "Choose a time"; nếu hôm nay hết giờ thì không khóa gì (server báo "That time has already passed today"). Server vẫn kiểm.
+
+Không đổi: validate server (chỉ thay biểu thức bằng helper cùng giá trị), template field, theme con, Elementor data. Không JS → form y như cũ.
+
+### Elementor / init 2 lần
+
+LK bỏ JS front-end của Elementor (performance.php) nên component init ở DOMContentLoaded; nhánh `elementor/frontend/init` → `frontend/element_ready/global` của bản mẫu vẫn còn cho editor/preview. Kiểm: `lkFormControls.enhance()` gọi thêm 2 lần → vẫn 3 select + 1 date, 4 popup; giả lập `elementorFrontend.hooks` + gọi hook 3 lần trên widget mới → 1 select + 1 date, popup của field bị gỡ được dọn.
+
+### Tự kiểm (2026-12-07)
+
+Script: `scratchpad/fc-lk-scripts/check.mjs` (Chrome, 1280 với OS **dark**, 375 `hasTouch` OS dark, không JS; URL có `?fc=<time>` để bỏ qua WP Super Cache – không xóa cache). Kết quả **63/65 PASS**, 2 mục là axe best-practice (dưới).
+
+- Giao diện 1280: combobox/ô ngày cùng chiều cao 52 px, viền, bo, nền, font với ô text; list mở **dưới** ô, rộng bằng ô (211 px), nền trắng chữ #2B1D16 dù OS dark; lịch nền trắng, thứ Hai + ngày trước min gạch ngang/khóa, đối chiếu từng ô với min/max/thứ đóng cửa: 0 sai; catering: chỉ ngày < hôm nay và > 2028-12-06 bị khóa, tháng 12/2028 nút "Next month" khóa.
+- Bàn phím: Esc, Enter/End/Enter, Home, PageDown/ArrowUp/Space, gõ "7" → 7:00 PM, Tab chọn + sang Party (đúng 1 `change`), Alt+↓/Alt+↑, `select.value=` cập nhật hiển thị; lịch → ↓ PageDown PageUp Home End, Enter trên thứ Hai không chọn, Tab xoay vòng trong dialog, Esc trả focus về nút lịch, Enter chọn thứ Ba → `2026-12-08` / `12/08/2026`, nhãn nút "Change date, Tuesday, December 8, 2026"; gõ `12/16/2026`, `Dec 17, 2026` → ISO, gõ sai → rỗng; Alt+↓ trong ô mở lịch; Clear xóa + focus về ô; label click → focus combobox; click ngoài đóng.
+- Giờ đã qua: đồng hồ trình duyệt cố định 18:10 giờ Los Angeles, ngày 12/06/2026 → khóa 15 giờ 11:00…18:00, list hiện gạch ngang, Home nhảy tới 6:30 PM; đổi ngày khác → 0 khóa; đồng hồ thật (20:4x LA, hết giờ) → 0 khóa.
+- 375 touch (OS dark): 0 field bị thay, `color-scheme: only light` + `accent-color` #8E2314 trên form, nền ô trắng (3 trang). Không JS: `type=date` + `<select>` native như cũ.
+- **Gửi thật 1 lần mỗi form, ngày chọn bằng lịch:** đặt bàn `date=2026-12-15, time=18:30, party=4` → **#298 `LK-2026298`** (meta `date` = `2026-12-15`); tiệc `event_date=2027-01-16` (lịch, nút tháng sau) → **#299 `LK-2026299`**; 2 email `runtime/mail/lans-kitchen/20261207-114414-1733.eml`, `20261207-114421-1831.eml`.
+- axe (wcag2a/aa, 21a/aa, 22aa, best-practice): form đóng 0; **lịch mở 0** (Reservations, Catering); **list mở: 1 `region` (moderate, best-practice)** trên `#…-lk-fc-list` (popup listbox chuyển vào `<body>`, ngoài landmark – quyết định của bản mẫu để không bị `overflow:hidden` cắt; WCAG A/AA = 0; AKD có cùng hành vi, trước giờ chưa ai chạy axe best-practice ở trạng thái list mở). Chưa sửa vì là component dùng chung đã duyệt – xem "Còn lại". 375: 0 (3 trang).
+- Console: 0 lỗi (Reservations, Catering, Contact × 1280/375).
+- Hồi quy: `node qa/scripts/lk-r2-axe.mjs` 10 trang × 2 khung **clean** (trang cache đã có asset mới); bản chép `lk-r2-layout.mjs` (ghi ra scratchpad, không ghi đè ảnh QC) so với `sites/lans-kitchen/qa/qc-r2/layout-results.json`: 66 trang-khung, 0 lỗi console mới, scrollWidth không đổi, chỉ 4 dòng Reservations đổi tên phần tử trong cùng phát hiện cũ (occasion trong `<details>` đóng "overlap" consent; honeypot "row-height-mismatch") – không có phát hiện mới; bản chép `lk-r2-interact.mjs`: menu, chip, back-to-top, Tab focus như cũ, 0 lỗi console; `SITE=lans-kitchen npx playwright test -c playwright.chrome.config.ts` (output ra scratchpad): 5 passed, 3 skipped (chưa có `qa/urls/lans-kitchen.json` nên chỉ trang chủ; config mặc định thiếu Chromium của Playwright → dùng Chrome). Không chạy `lk-r2-forms`/`lk-r2-trap` (gửi thêm bản ghi thử).
+- Lỗi trạng thái (giả lập `.has-error` + `aria-invalid`): combobox + ô ngày viền 2 px #A32A2A, `aria-invalid` chép sang control hiển thị.
+- PHPCS `"$WPP_PHP" vendor/bin/phpcs` (phpcs.xml.dist, toàn bộ): **exit 0, 0 lỗi 0 cảnh báo**; `php -l` 3 file PHP sửa OK; `node --check` 2 file JS OK.
+- `bash qa/scripts/check-php-log.sh lans-kitchen`: **PASS**. `/reservations/ /catering/ /contact/ /menu/ /` → 200.
+- Ảnh chụp: `scratchpad/fc-lk/` – `01-fields-closed-1280.png`, `02-select-open-1280.png`, `03-date-open-closed-days-1280.png`, `04-time-past-slots-today-1280.png`, `05-catering-date-open-1280.png`, `06-contact-topic-open-1280.png`, `07-res-before-submit-1280.png`, `08-res-sent-1280.png`, `09-cat-sent-1280.png`, `10-native-375-dark-os.png`, `11-error-state-1280.png`.
+
+### Còn lại / rủi ro
+
+- axe best-practice `region` khi list đang mở (ở mọi site dùng component): cần orchestrator quyết – chấp nhận, hoặc sửa chung bản mẫu (ví dụ cho popup vào landmark gần nhất khi không bị cắt).
+- `min` của ô ngày in trong HTML được cache (WP Super Cache 1800 s): quanh nửa đêm giờ LA lịch có thể cho chọn "hôm qua" tới khi cache hết hạn – như trước khi port; server vẫn từ chối. Dấu "hôm nay" trên lịch theo đồng hồ máy khách.
+- Bản tĩnh `static/lans-kitchen/` cần xuất lại (orchestrator).
+- Chờ người dùng duyệt xóa thêm: bản ghi thử `lk_inquiry` #298, #299 và 2 email ở trên.
+
 GATE: PASS
