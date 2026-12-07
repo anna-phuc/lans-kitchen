@@ -22,9 +22,9 @@ Static preview (Vercel, the "after" site – design and content only, forms need
 
 ## Demo
 
-- Static copy (Vercel, after state): [link after the first deploy] – pages and content only; the reservation, catering,
+- Static copy (Vercel, after state): https://lans-kitchen.vercel.app/ – pages and content only; the reservation, catering,
   contact and newsletter forms and the site search do not work there.
-- Screen recording of the full WordPress version: [video link after recording].
+- The full WordPress version, with working forms and search, runs locally: see *Run it locally* in the [repository README](../../README.md).
 
 ## Screenshots
 
