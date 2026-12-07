@@ -362,4 +362,91 @@ Script: `scratchpad/fc-lk-scripts/check.mjs` (Chrome, 1280 với OS **dark**, 37
 - Bản tĩnh `static/lans-kitchen/` cần xuất lại (orchestrator).
 - Chờ người dùng duyệt xóa thêm: bản ghi thử `lk_inquiry` #298, #299 và 2 email ở trên.
 
+## Static demo forms (2026-12-07)
+
+Yêu cầu orchestrator: trên bản tĩnh (Vercel) form lead chạy như demo (kiểm dữ liệu, lỗi + thành công giống bản thật, KHÔNG gửi
+request, không localStorage); tìm kiếm → thông báo lịch sự, không Forbidden. Bản WordPress local không đổi. Cách làm chung + checklist:
+`docs/static-demo-forms.md`.
+
+### Kiểm kê form
+
+| Trang | Form | Loại | Bản tĩnh |
+| --- | --- | --- | --- |
+| /reservations/ | `#lk-reservation-form` | (a) | demo: ngày (đóng cửa thứ Hai, tối đa N ngày tới), giờ đã qua, số khách – cùng validator PHP; thành công + mã `LK-<năm><3 số>` |
+| /catering/ | `#lk-catering-form` | (a) | demo: thành công + mã LK- + "Estimated from $…" lấy từ ô ước tính khách đang thấy |
+| /contact/ | `#lk-contact-form` | (a) | demo + dòng Demo |
+| Home, footer mọi trang | `#newsletter` | (a) | demo, lỗi dưới `.nl-row` |
+| 404 | `form.nl-wrap[role=search]` (`?s=`) | (b) | toast "Search runs only in the full WordPress version of Lan's Kitchen…" |
+
+### File tạo / sửa
+
+- Mới `wp-content/plugins/lk-core/includes/static-demo.php` (tự nạp theo thứ tự chữ cái; chỉ hook khi `wpp_is_static_export()`):
+  template thành công / tóm tắt / dòng lỗi từ `lk_core_form_status()` + `lk_core_form_error_html()`, quy tắc lấy thông báo trực tiếp từ
+  `lk_core_name_error()`, `lk_core_email_error()`, `lk_core_phone_error()`, `lk_core_reservation_when_errors()`, ngày đóng cửa
+  `lk_core_weekday_numbers()` / `lk_core_reservation_is_closed_on()`, giới hạn khách/ngày từ các helper sẵn có; cấu hình site (chuỗi,
+  mẫu `.note`).
+- `includes/forms.php`: thêm `lk_core_form_error_html()`; nhánh tĩnh của hidden fields gọi `lk_core_static_demo_mark()`.
+- `includes/form-newsletter.php`, `includes/form-catering.php` (lỗi gói): dòng lỗi qua helper.
+- `includes/form-reservation.php`: `lk_core_reservation_success_message( $ref )`; `includes/form-catering.php`:
+  `lk_core_catering_success_message( $ref, $estimate )` – dùng chung cho handler và template demo.
+- lk-core không có file .pot (không cần tạo lại).
+- Dùng chung: `shared/static-demo/*`, `shared/mu-plugins/static-export-helper.php`, `scripts/static-export.sh`.
+
+### Tự kiểm
+
+- Xuất vào thư mục tạm (`STATIC_OUT=<tạm>/static/lans-kitchen`, KHÔNG ghi `static/lans-kitchen`); phục vụ
+  `"$WPP_PHP" -S 127.0.0.1:8914` rồi tắt.
+- Playwright 1280 + 375: Reservation (6 lỗi, chữ giống hệt lần gửi thật), Catering (4 lỗi; thành công LK-xxxxxxx + "Estimated from
+  $1,280"), Contact, Newsletter (Home + footer /about/) – 0 POST, 0 HTTP ≥ 400, console 0, axe 0 vi phạm mới, form reset, dòng Demo.
+  404 search → toast. Footer "Portfolio demo website" giữ nguyên.
+- Bản local vẫn gửi thật: gửi rỗng → 6 lỗi giống bản demo; 1 lần hợp lệ → lk_inquiry #300 (LK-2026300) + email
+  `runtime/mail/lans-kitchen/20261207-132729-26866.eml`, hộp thành công khớp template demo. Chờ người dùng duyệt xóa (ghi STATUS.md).
+- PHPCS exit 0 cho 5 file PHP; `php -l` OK; `check-php-log.sh lans-kitchen` C-07 PASS.
+
+### Còn lại / ghi chú
+
+- Bản tĩnh `static/lans-kitchen/` cần xuất lại (orchestrator/Reviewer).
+
+## Anti-bot hardening (2026-12-07)
+
+Đầu vào: `qa/reports/anti-bot-audit-2026-12-07.md` (BOT-01…06, đều Minor), mẫu AKD `akd-core/includes/forms.php`. Áp cho 4 form
+Contact, Reservations, Catering, Newsletter.
+
+### File
+
+- Mới `wp-content/plugins/lk-core/includes/form-bot-guard.php` (cùng cấu trúc bản XDJ, prefix `lk_core_`, tự nạp qua glob
+  `includes/*.php`): POST thô, lý do chặn, nhật ký chặn, trả lời im lặng, kiểm link / ký tự lạ, kiểm xuống dòng, `lk_core_form_email_ok`,
+  trang admin "Blocked submissions".
+- `includes/forms.php`: viết lại guard (`lk_ts`: thiếu / giả / quá nhanh → im lặng + log; rỗng = tắt JS; quá 2 giờ → log + "hết phiên");
+  rate limit ghi log `rate`; bỏ mã lỗi `fast`; `lk_core_email_error()` và `lk_core_name_error()` nhận thêm giá trị thô.
+- `includes/form-contact.php` (tên + message), `form-reservation.php`, `form-catering.php` (tên + notes): kiểm nội dung + xuống dòng
+  tên/email. `includes/form-newsletter.php`: xuống dòng + email nguyên văn.
+- lk-core không có .pot. Mới `qa/anti-bot/test-form-guards.php`.
+
+### Theo bug
+
+- BOT-03: email có CR/LF, `%0D%0A`, ký tự điều khiển hoặc bị `sanitize_email()` đổi → lỗi ô email như email sai; tên có xuống dòng →
+  "Please enter your name on one line."; log `header`.
+- BOT-01: tên có URL/link, ghi chú/nội dung > 2 link (filter `lk_core_form_max_links`), ký tự điều khiển / private-use, ≥ 3 ký tự vô hình,
+  chuỗi dấu kết hợp, chữ cái < 20 % → cảm ơn giả, không bản ghi, không email. 1–2 link vẫn nhận.
+- BOT-04: thiếu hẳn `lk_ts` = bot → im lặng (`stamp-missing`); ô rỗng = JS tắt → nhận như AKD (0 link, cờ `no_js`).
+- BOT-02: Inquiries → "Blocked submissions" (`manage_options`): thời gian, form, lý do; option `lk_core_form_blocked` không autoload,
+  tối đa 100 dòng; không IP / nội dung / email.
+- BOT-05: quá nhanh → cảm ơn giả như AKD; bỏ "That was quick".
+- BOT-06: chỉ MXT.
+
+### Tự kiểm
+
+- `bash scripts/wp.sh lans-kitchen eval-file sites/lans-kitchen/qa/anti-bot/test-form-guards.php` → "All 323 checks passed" (4 form,
+  0 bản ghi, 0 email; ngày đặt bàn lấy ngày mở cửa gần nhất).
+- PHPCS exit 0; `php -l` OK; `check-php-log.sh lans-kitchen` C-07 PASS.
+- Playwright 1280: Newsletter (/contact/) với email đã có → "sent", không bản ghi mới; Contact thiếu đồng ý → lỗi. 375: 1 lần Contact
+  hợp lệ thật → lk_inquiry #301 + `runtime/mail/lans-kitchen/20261207-150110-53105.eml`. Console 0 lỗi.
+- Bản tĩnh vào thư mục tạm (`STATIC_OUT=<tạm>/static/lans-kitchen`), 9 trang, 0 link lỗi; Contact + Newsletter 1280/375: lỗi ô và hộp
+  thành công + dòng Demo đúng, console 0. Không sửa `static-demo.php` hay `shared/`.
+
+### Còn lại / ghi chú
+
+- Chờ người dùng duyệt xóa: #301 + email trên; dòng test trong nhật ký chặn. Ghi STATUS.md.
+
 GATE: PASS

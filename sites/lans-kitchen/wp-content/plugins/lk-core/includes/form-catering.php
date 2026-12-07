@@ -183,6 +183,25 @@ function lk_core_catering_estimate_box( $css_class, $amount, $text ) {
 }
 
 /**
+ * Message after a catering request was sent (also used by the static demo, includes/static-demo.php).
+ *
+ * @param string $ref      Reference such as LK-2026123, or '' (hand-made URL: generic thank-you).
+ * @param string $estimate Estimate in US dollars, already formatted (e.g. "1,260"), or ''.
+ * @return string Plain text.
+ */
+function lk_core_catering_success_message( $ref, $estimate ) {
+	if ( '' === (string) $ref ) {
+		return __( 'Thank you, we have received your catering request. Our team confirms the final price by email within one business day.', 'lk' );
+	}
+
+	return '' !== (string) $estimate
+		/* translators: 1: reference, 2: estimate in US dollars. */
+		? sprintf( __( 'Thank you, we have received your catering request. Your reference is %1$s. Estimated from $%2$s; our team confirms the final price by email within one business day.', 'lk' ), $ref, $estimate )
+		/* translators: %s: reference. */
+		: sprintf( __( 'Thank you, we have received your catering request. Your reference is %s. Our team confirms the final price by email within one business day.', 'lk' ), $ref );
+}
+
+/**
  * [lk_catering_form] The quote block (id="quote"): intro + estimate on the left, form card on the right.
  *
  * @return string
@@ -199,16 +218,7 @@ function lk_core_catering_shortcode() {
 	$text     = lk_core_catering_estimate_text( $guests, $packages[ $picked ]['price'], $packages[ $picked ]['name'] );
 	$menu     = get_page_by_path( 'menu' );
 	$pkg_err  = lk_core_form_error( $state, 'package' );
-
-	if ( $state['ref'] ) {
-		$success = $state['estimate']
-			/* translators: 1: reference, 2: estimate in US dollars. */
-			? sprintf( __( 'Thank you, we have received your catering request. Your reference is %1$s. Estimated from $%2$s; our team confirms the final price by email within one business day.', 'lk' ), $state['ref'], number_format( $state['estimate'] ) )
-			/* translators: %s: reference. */
-			: sprintf( __( 'Thank you, we have received your catering request. Your reference is %s. Our team confirms the final price by email within one business day.', 'lk' ), $state['ref'] );
-	} else {
-		$success = __( 'Thank you, we have received your catering request. Our team confirms the final price by email within one business day.', 'lk' );
-	}
+	$success  = lk_core_catering_success_message( $state['ref'], $state['estimate'] ? number_format( $state['estimate'] ) : '' );
 
 	wp_enqueue_script( 'lk-core-forms' );
 
@@ -275,7 +285,7 @@ function lk_core_catering_shortcode() {
 							<?php endforeach; ?>
 						</div>
 						<?php if ( $pkg_err ) : ?>
-							<p class="err" id="lk-cat-package-err"><?php echo lk_core_icon( 'alert-circle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?><span><?php echo esc_html( $pkg_err ); ?></span></p>
+							<?php echo lk_core_form_error_html( 'lk-cat-package-err', $pkg_err ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in lk_core_form_error_html(). ?>
 						<?php endif; ?>
 					</fieldset>
 					<?php
@@ -393,6 +403,8 @@ function lk_core_catering_shortcode() {
  */
 function lk_core_catering_handle() {
 	lk_core_form_guard( 'catering' );
+	lk_core_form_check_content( 'catering', array( 'name' ), array( 'notes' ) );
+	lk_core_form_header_fields( 'catering', array( 'name', 'email' ) );
 
 	$packages  = lk_core_catering_packages();
 	$limits    = lk_core_catering_guest_limits();
@@ -428,11 +440,11 @@ function lk_core_catering_handle() {
 	} elseif ( $values['event_date'] > lk_core_catering_max_date() ) {
 		$errors['event_date'] = __( 'We plan events up to two years ahead. Please choose an earlier date.', 'lk' );
 	}
-	$error = lk_core_name_error( $values['name'] );
+	$error = lk_core_name_error( $values['name'], lk_core_post_raw( 'name' ) );
 	if ( $error ) {
 		$errors['name'] = $error;
 	}
-	$error = lk_core_email_error( $raw_email );
+	$error = lk_core_email_error( $raw_email, lk_core_post_raw( 'email' ) );
 	if ( $error ) {
 		$errors['email'] = $error;
 	}

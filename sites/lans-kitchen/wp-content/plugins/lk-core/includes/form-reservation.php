@@ -133,6 +133,19 @@ function lk_core_catering_quote_url() {
 }
 
 /**
+ * Message after a reservation was sent (also used by the static demo, includes/static-demo.php).
+ *
+ * @param string $ref Reference such as LK-2026123, or '' (hand-made URL: generic thank-you).
+ * @return string Plain text.
+ */
+function lk_core_reservation_success_message( $ref ) {
+	return '' !== (string) $ref
+		/* translators: %s: reference such as LK-2026123. */
+		? sprintf( __( 'Thank you, we have received your reservation. Your reference is %s. We will confirm by phone or email.', 'lk' ), $ref )
+		: __( 'Thank you, we have received your reservation. We will confirm by phone or email.', 'lk' );
+}
+
+/**
  * Shortcode output: the white form card with id="reserve".
  *
  * @return string
@@ -145,10 +158,7 @@ function lk_core_reservation_shortcode() {
 	$closed = implode( ', ', (array) lk_core_opening_hours()['closed_days'] );
 	$c_days = lk_core_reservation_closed_weekdays();
 
-	$success = $state['ref']
-		/* translators: %s: reference such as LK-2026123. */
-		? sprintf( __( 'Thank you, we have received your reservation. Your reference is %s. We will confirm by phone or email.', 'lk' ), $state['ref'] )
-		: __( 'Thank you, we have received your reservation. We will confirm by phone or email.', 'lk' );
+	$success = lk_core_reservation_success_message( $state['ref'] );
 
 	$party_options = array();
 	for ( $i = $party['min']; $i <= $party['max']; $i++ ) {
@@ -379,6 +389,8 @@ function lk_core_reservation_when_errors( $date, $time ) {
  */
 function lk_core_reservation_handle() {
 	lk_core_form_guard( 'reservation' );
+	lk_core_form_check_content( 'reservation', array( 'name' ), array( 'notes' ) );
+	lk_core_form_header_fields( 'reservation', array( 'name', 'email' ) );
 
 	$limits    = lk_core_reservation_party_limits();
 	$occasions = lk_core_reservation_occasions();
@@ -401,7 +413,7 @@ function lk_core_reservation_handle() {
 		/* translators: 1: smallest party, 2: largest party. */
 		$errors['party'] = sprintf( __( 'Party size must be between %1$s and %2$s. For a larger group, please request catering.', 'lk' ), number_format( $limits['min'] ), number_format( $limits['max'] ) );
 	}
-	$error = lk_core_name_error( $values['name'] );
+	$error = lk_core_name_error( $values['name'], lk_core_post_raw( 'name' ) );
 	if ( $error ) {
 		$errors['name'] = $error;
 	}
@@ -409,7 +421,7 @@ function lk_core_reservation_handle() {
 	if ( $error ) {
 		$errors['phone'] = $error;
 	}
-	$error = lk_core_email_error( $raw_email );
+	$error = lk_core_email_error( $raw_email, lk_core_post_raw( 'email' ) );
 	if ( $error ) {
 		$errors['email'] = $error;
 	}

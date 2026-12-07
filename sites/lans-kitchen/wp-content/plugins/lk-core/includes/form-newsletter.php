@@ -63,7 +63,7 @@ function lk_core_newsletter_form( $context = 'footer' ) {
 			<button class="btn" type="submit"><?php esc_html_e( 'Subscribe', 'lk' ); ?></button>
 		</div>
 		<?php if ( $error ) : ?>
-			<p class="err" id="lk-nl-email-err"><?php echo lk_core_icon( 'alert-circle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?><span><?php echo esc_html( $error ); ?></span></p>
+			<?php echo lk_core_form_error_html( 'lk-nl-email-err', $error ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in lk_core_form_error_html(). ?>
 		<?php endif; ?>
 		<p class="nl-note" id="lk-nl-note"><?php esc_html_e( "We'll only use your email to send the newsletter.", 'lk' ); ?></p>
 		<?php lk_core_form_status( 'newsletter', $state, __( "You're on the list. Thank you for subscribing!", 'lk' ) ); ?>
@@ -111,10 +111,11 @@ function lk_core_find_subscriber( $email ) {
  */
 function lk_core_newsletter_handle() {
 	lk_core_form_guard( 'newsletter' );
+	lk_core_form_header_fields( 'newsletter', array( 'email' ) );
 
 	$raw    = trim( lk_core_post_string( 'email' ) );
 	$values = array( 'email' => $raw );
-	$error  = lk_core_email_error( $raw );
+	$error  = lk_core_email_error( $raw, lk_core_post_raw( 'email' ) );
 	if ( $error ) {
 		lk_core_form_fail( 'newsletter', $values, array( 'email' => $error ) );
 	}

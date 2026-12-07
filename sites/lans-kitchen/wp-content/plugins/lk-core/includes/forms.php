@@ -166,32 +166,39 @@ function lk_core_cut( $text, $limit ) {
 }
 
 /**
- * Validate a visitor email: required, valid, unchanged by sanitize_email().
+ * Validate a visitor email: required, valid, unchanged by sanitize_email(). With the value as sent ($sent, from
+ * lk_core_post_raw()), a line break or encoded line break, or anything sanitize_email() would change, is also
+ * rejected – never cleaned and accepted (anti-bot audit BOT-03).
  *
- * @param string $raw Raw (text-sanitized) value.
+ * @param string      $raw  Raw (text-sanitized) value.
+ * @param string|null $sent Value exactly as sent (null = not checked, e.g. the static demo rules).
  * @return string Error message or ''.
  */
-function lk_core_email_error( $raw ) {
+function lk_core_email_error( $raw, $sent = null ) {
 	if ( '' === $raw ) {
 		return __( 'Please enter your email address.', 'lk' );
 	}
 	$email = sanitize_email( $raw );
-	if ( ! is_email( $email ) || $email !== $raw ) {
+	if ( ! is_email( $email ) || $email !== $raw || ( null !== $sent && ! lk_core_form_email_ok( $sent ) ) ) {
 		return __( 'Please enter a valid email address, like name@example.com.', 'lk' );
 	}
 	return '';
 }
 
 /**
- * Validate a visitor name (2–80 characters).
+ * Validate a visitor name (2–80 characters, one line).
  *
- * @param string $name Name.
+ * @param string      $name Name.
+ * @param string|null $sent Value exactly as sent (null = not checked); a line break in it is an error.
  * @return string Error message or ''.
  */
-function lk_core_name_error( $name ) {
+function lk_core_name_error( $name, $sent = null ) {
 	$len = lk_core_strlen( $name );
 	if ( 0 === $len ) {
 		return __( 'Please enter your name.', 'lk' );
+	}
+	if ( null !== $sent && lk_core_has_line_break( $sent ) ) {
+		return __( 'Please enter your name on one line.', 'lk' );
 	}
 	if ( $len < 2 || $len > 80 ) {
 		return __( 'Your name should be between 2 and 80 characters.', 'lk' );
@@ -359,6 +366,7 @@ function lk_core_form_hidden_fields( $type ) {
 	// The static copy has no REST API: leave out the token URL there so the page makes no failing request.
 	if ( function_exists( 'wpp_is_static_export' ) && wpp_is_static_export() ) {
 		echo '<input type="hidden" name="lk_ts" value="">';
+		lk_core_static_demo_mark( $type ); // Demo templates for this form go into the footer (includes/static-demo.php).
 	} else {
 		printf( '<input type="hidden" name="lk_ts" value="" data-lk-ts="%s">', esc_url( rest_url( 'lk/v1/form-token' ) ) );
 	}
@@ -380,7 +388,6 @@ function lk_core_form_hidden_fields( $type ) {
 function lk_core_form_error_codes() {
 	return array(
 		'expired' => __( 'Your session has expired. Please send the form again.', 'lk' ),
-		'fast'    => __( 'That was quick! Please wait a few seconds and send the form again.', 'lk' ),
 		'limit'   => __( 'Too many attempts from your connection. Please wait ten minutes and try again.', 'lk' ),
 		'busy'    => __( 'The form is very busy right now. Please try again in a few minutes.', 'lk' ),
 	);
@@ -607,9 +614,20 @@ function lk_core_form_field( $args ) {
 		printf( '<span class="hint" id="%s">%s</span>', esc_attr( $id . '-hint' ), wp_kses( $args['hint'], $allow ) );
 	}
 	if ( $args['error'] ) {
-		printf( '<p class="err" id="%s">%s<span>%s</span></p>', esc_attr( $id . '-err' ), lk_core_icon( 'alert-circle' ), esc_html( $args['error'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
+		echo lk_core_form_error_html( $id . '-err', $args['error'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in lk_core_form_error_html().
 	}
 	echo '</div>';
+}
+
+/**
+ * Error line under a field or group (also the template of the static demo, includes/static-demo.php).
+ *
+ * @param string $id      Element id (field id + "-err").
+ * @param string $message Error message (plain text).
+ * @return string HTML.
+ */
+function lk_core_form_error_html( $id, $message ) {
+	return sprintf( '<p class="err" id="%s">%s<span>%s</span></p>', esc_attr( $id ), lk_core_icon( 'alert-circle' ), esc_html( $message ) );
 }
 
 /**
@@ -910,11 +928,17 @@ function lk_core_form_state_blocked() {
 /**
  * Checks shared by every handler; stops with a redirect when the request must not go further.
  *
+ * Bot-looking requests are blocked silently and noted in the block log (includes/form-bot-guard.php, anti-bot
+ * audit 2026-12-07):
  * - bad or expired nonce, or a time stamp older than 2 hours → "expired", nothing stored;
- * - honeypot filled or forged time stamp → pretend success (bots get no signal), nothing stored;
+ * - honeypot filled → silent block (generic thank-you);
+ * - time-stamp field missing from the request (BOT-04) → silent block: every form prints the field, empty, so only a
+ *   hand-made request leaves it out (a browser without JavaScript still sends it, empty);
+ * - forged time stamp → silent block;
  * - sent less than 3 seconds after the stamp was issued (GET /lk/v1/form-token, called when the page loads, so the
- *   check also works on pages served from the WP Super Cache) → "fast", nothing stored;
- * - no stamp (JavaScript off) → accepted when the honeypot is empty; the handler's rate limit still applies and the
+ *   check also works on pages served from the WP Super Cache) → silent block (BOT-05: the threshold is not revealed);
+ * - empty stamp (JavaScript off, or the token request failed) → accepted like the An Khang Dental reference: honeypot,
+ *   the stricter content check (no link at all, lk_core_form_check_content()) and the rate limit apply, and the
  *   inquiry is flagged "no_js".
  * Only after these checks pass is the request trusted (lk_core_form_fail() may then keep values).
  *
@@ -923,17 +947,28 @@ function lk_core_form_state_blocked() {
  */
 function lk_core_form_guard( $type ) {
 	lk_core_form_trusted( false );
+	lk_core_form_no_js( false );
 
 	if ( ! wp_verify_nonce( lk_core_post_string( '_lk_nonce' ), 'lk_core_form_' . $type ) ) {
+		lk_core_form_log_block( $type, 'nonce' );
 		lk_core_form_fail_code( $type, 'expired' );
 	}
 
 	if ( lk_core_post_filled( 'lk_website' ) ) {
-		lk_core_form_redirect( $type, 'sent' );
+		lk_core_form_block( $type, 'honeypot' );
 	}
 
-	// No stamp at all = JavaScript off (front.js fills it). A real visitor must not be blocked: accept, rely on the
-	// honeypot above and the rate limit of the handler, and flag the inquiry "no_js".
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above; presence/type check only.
+	if ( ! isset( $_POST['lk_ts'] ) ) {
+		lk_core_form_block( $type, 'stamp-missing' );
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- see above.
+	if ( ! is_string( $_POST['lk_ts'] ) ) {
+		lk_core_form_block( $type, 'stamp' );
+	}
+
+	// Empty stamp = JavaScript off (front.js fills it). A real visitor must not be blocked: accept, rely on the
+	// honeypot above, the no-link content check and the rate limit of the handler, and flag the inquiry "no_js".
 	$stamp = lk_core_post_string( 'lk_ts' );
 	lk_core_form_no_js( '' === $stamp );
 	if ( '' !== $stamp ) {
@@ -941,14 +976,15 @@ function lk_core_form_guard( $type ) {
 		$time  = preg_match( '/^\d{1,12}$/', $parts[0] ) ? (int) $parts[0] : 0;
 		$sig   = isset( $parts[1] ) ? $parts[1] : '';
 		if ( ! $time || ! hash_equals( lk_core_form_sig( 'lk_form_ts', (string) $time ), $sig ) ) {
-			lk_core_form_redirect( $type, 'sent' );
+			lk_core_form_block( $type, 'stamp' );
 		}
 		$age = time() - $time;
 		if ( $age > (int) apply_filters( 'lk_core_form_stamp_ttl', 2 * HOUR_IN_SECONDS ) ) {
+			lk_core_form_log_block( $type, 'expired' );
 			lk_core_form_fail_code( $type, 'expired' );
 		}
 		if ( $age < 3 ) {
-			lk_core_form_fail_code( $type, 'fast' );
+			lk_core_form_block( $type, 'too-fast' );
 		}
 	}
 
@@ -956,13 +992,14 @@ function lk_core_form_guard( $type ) {
 }
 
 /**
- * Stop with an error when the visitor reached the accepted-submission limit.
+ * Stop with an error when the visitor reached the accepted-submission limit (logged as "rate").
  *
  * @param string $type Form type.
  * @return void
  */
 function lk_core_form_check_rate( $type ) {
 	if ( lk_core_rate_limited() ) {
+		lk_core_form_log_block( $type, 'rate' );
 		lk_core_form_fail_code( $type, 'limit' );
 	}
 }

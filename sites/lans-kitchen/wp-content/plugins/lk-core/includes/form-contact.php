@@ -140,6 +140,8 @@ function lk_core_contact_shortcode() {
  */
 function lk_core_contact_handle() {
 	lk_core_form_guard( 'contact' );
+	lk_core_form_check_content( 'contact', array( 'name' ), array( 'message' ) );
+	lk_core_form_header_fields( 'contact', array( 'name', 'email' ) );
 
 	$topics    = lk_core_contact_topics();
 	$raw_email = trim( lk_core_post_string( 'email' ) );
@@ -152,11 +154,11 @@ function lk_core_contact_handle() {
 	);
 
 	$errors = array();
-	$error  = lk_core_name_error( $values['name'] );
+	$error  = lk_core_name_error( $values['name'], lk_core_post_raw( 'name' ) );
 	if ( $error ) {
 		$errors['name'] = $error;
 	}
-	$error = lk_core_email_error( $raw_email );
+	$error = lk_core_email_error( $raw_email, lk_core_post_raw( 'email' ) );
 	if ( $error ) {
 		$errors['email'] = $error;
 	}
